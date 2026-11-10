@@ -24,5 +24,5 @@ export {
   type ScrollProgressSelector,
   type ScrollState
 } from './scroll'
-export { type Theme } from './theme'
+export { type Theme, type ThemePreference } from './theme'
 export { type TocHeadingNode } from './toc'
