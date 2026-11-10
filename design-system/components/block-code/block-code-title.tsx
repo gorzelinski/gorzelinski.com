@@ -6,6 +6,6 @@ const Strong = styled('strong', small)
 export const BlockCodeTitle = styled(Strong, {
   base: {
     flex: '1',
-    color: 'gray.25'
+    color: 'gray.0'
   }
 })

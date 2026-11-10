@@ -5,6 +5,6 @@ const Span = styled('span', small)
 
 export const BlockCodeLanguage = styled(Span, {
   base: {
-    color: 'gray.25'
+    color: 'gray.0'
   }
 })

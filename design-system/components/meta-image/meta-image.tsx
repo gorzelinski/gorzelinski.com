@@ -23,14 +23,14 @@ export const MetaImage = ({
     light: {
       background: selectBackgroundTransparency(theme, backgroundURL),
       color: {
-        text: token('colors.light.gray.25'),
+        text: token('colors.light.gray.0'),
         subtle: token('colors.light.gray.400')
       }
     },
     dark: {
       background: selectBackgroundTransparency(theme, backgroundURL),
       color: {
-        text: token('colors.dark.gray.25'),
+        text: token('colors.dark.gray.0'),
         subtle: token('colors.dark.gray.400')
       }
     }

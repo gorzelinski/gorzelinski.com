@@ -6,7 +6,7 @@ const Strong = styled('strong', small)
 export const CalloutTitle = styled(Strong, {
   base: {
     width: '100%',
-    color: 'gray.25',
+    color: 'gray.0',
     marginBottom: {
       base: 's',
       md: 'm'
