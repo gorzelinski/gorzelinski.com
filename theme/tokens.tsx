@@ -70,7 +70,7 @@ export const tokens = defineTokens({
         50: {
           value: 'hsl(208, 7%, 6%)'
         },
-        25: {
+        0: {
           value: 'hsl(208, 7%, 0%)'
         }
       },
@@ -245,7 +245,7 @@ export const tokens = defineTokens({
         50: {
           value: 'hsl(208, 7%, 96%)'
         },
-        25: {
+        0: {
           value: 'hsl(208, 7%, 100%)'
         }
       },
@@ -579,46 +579,6 @@ export const tokens = defineTokens({
       }
     }
   },
-  shadows: {
-    light: {
-      neumorphism: {
-        closest: {
-          value: '1px 1px 2px #d5d5d5, -1px -1px 2px #ffffff'
-        },
-        closer: {
-          value: '2px 2px 4px #d5d5d5, -2px -2px 4px #ffffff'
-        },
-        close: {
-          value: '4px 4px 8px #d5d5d5, -4px -4px 8px #ffffff'
-        },
-        far: {
-          value: '8px 8px 16px #d5d5d5, -8px -8px 16px #ffffff'
-        },
-        farther: {
-          value: '12px 12px 24px #d5d5d5, -12px -12px 24px #ffffff'
-        }
-      }
-    },
-    dark: {
-      neumorphism: {
-        closest: {
-          value: '1px 1px 2px #0a0a0b, -1px -1px 2px #121415'
-        },
-        closer: {
-          value: '2px 2px 4px #0a0a0b, -2px -2px 4px #121415'
-        },
-        close: {
-          value: '4px 4px 8px #0a0a0b, -4px -4px 8px #121415'
-        },
-        far: {
-          value: '8px 8px 16px #0a0a0b, -8px -8px 16px #121415'
-        },
-        farther: {
-          value: '12px 12px 24px #0a0a0b, -12px -12px 24px #121415'
-        }
-      }
-    }
-  },
   easings: {
     linear: {
       value: 'linear'
@@ -639,6 +599,9 @@ export const tokens = defineTokens({
     },
     97: {
       value: 0.97
+    },
+    20: {
+      value: 0.2
     },
     0: {
       value: 0
