@@ -1,13 +1,10 @@
 import type { Metadata } from 'next'
 import type { BlogPosting, WithContext } from 'schema-dts'
 
-import type { NestedPageProps, Theme } from '@/types'
-
-import { getCookie } from 'cookies-next/server'
-import { cookies } from 'next/headers'
+import type { NestedPageProps } from '@/types'
 
 import { openGraph, twitter } from '@/app/shared-metadata'
-import { COOKIES, LINKS } from '@/constants'
+import { LINKS } from '@/constants'
 import {
   Article,
   H2,
@@ -58,7 +55,6 @@ export async function generateMetadata(
   const canonical = localizePath(`${LINKS.blog}${slug}/`, lang)
   const languages = generateAlternateLinks(canonical)
   const metaImageParams = {
-    theme: (await getCookie(COOKIES.theme, { cookies })) as Theme,
     title: frontmatter.title,
     subtitle: layout.root.metadata.title,
     alt: `${page.blogPost.metadata.image.alt} ${frontmatter.image.alt}`,

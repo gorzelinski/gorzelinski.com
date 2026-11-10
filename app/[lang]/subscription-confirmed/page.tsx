@@ -1,13 +1,10 @@
 import type { Metadata } from 'next'
 import type { WebPage, WithContext } from 'schema-dts'
 
-import type { PageProps, Theme } from '@/types'
-
-import { getCookie } from 'cookies-next/server'
-import { cookies } from 'next/headers'
+import type { PageProps } from '@/types'
 
 import { openGraph, twitter } from '@/app/shared-metadata'
-import { COOKIES, LINKS } from '@/constants'
+import { LINKS } from '@/constants'
 import { Confetti, H1, P, Section } from '@/design-system'
 import { generateAlternateLinks, getMetaImage, localizePath } from '@/lib'
 import { getDictionary } from '@/scripts'
@@ -18,7 +15,6 @@ export async function generateMetadata(props: PageProps): Promise<Metadata> {
   const languages = generateAlternateLinks(LINKS.subscriptionConfirmed)
   const canonical = localizePath(LINKS.subscriptionConfirmed, lang)
   const metaImageParams = {
-    theme: (await getCookie(COOKIES.theme, { cookies })) as Theme,
     title: page.subscriptionConfirmed.metadata.title,
     subtitle: layout.root.metadata.title,
     alt: page.subscriptionConfirmed.metadata.image.alt
