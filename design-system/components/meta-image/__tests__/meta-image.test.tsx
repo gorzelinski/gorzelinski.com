@@ -9,9 +9,7 @@ describe('Meta image', () => {
   })
 
   it('renders correctly', () => {
-    render(
-      <MetaImage theme="light" title="Meta title" subtitle="Meta subtitle" />
-    )
+    render(<MetaImage title="Meta title" subtitle="Meta subtitle" />)
 
     const logo = screen.getByRole('img')
     const title = screen.getByText('Meta title')
@@ -22,14 +20,12 @@ describe('Meta image', () => {
     expect(subtitle).toBeInTheDocument()
   })
 
-  it('chooses correct colors for the light theme', () => {
-    render(
-      <MetaImage theme="light" title="Meta title" subtitle="Meta subtitle" />
-    )
+  it('uses the light theme colors', () => {
+    render(<MetaImage title="Meta title" subtitle="Meta subtitle" />)
 
     const title = screen.getByText('Meta title')
     const subtitle = screen.getByText('Meta subtitle')
-    const background = title.parentElement
+    const background = title.parentElement?.parentElement
 
     expect(title).toHaveStyle({
       color: 'hsl(208, 7%, 0%)'
@@ -42,44 +38,27 @@ describe('Meta image', () => {
     })
   })
 
-  it('chooses correct colors for the dark theme', () => {
-    render(
-      <MetaImage theme="dark" title="Meta title" subtitle="Meta subtitle" />
-    )
+  it('does not display the background image by default', () => {
+    render(<MetaImage title="Meta title" subtitle="Meta subtitle" />)
 
-    const title = screen.getByText('Meta title')
-    const subtitle = screen.getByText('Meta subtitle')
-    const background = title.parentElement
-
-    expect(title).toHaveStyle({
-      color: 'hsl(208, 7%, 100%)'
-    })
-    expect(subtitle).toHaveStyle({
-      color: 'hsl(208, 7%, 58%)'
-    })
-    expect(background).toHaveStyle({
-      backgroundColor: 'hsl(208, 7%, 6%)'
-    })
+    expect(screen.queryByRole('presentation')).not.toBeInTheDocument()
   })
 
-  it('displays the background image if provided', () => {
+  it('displays the faded background image if provided', () => {
     render(
       <MetaImage
-        theme="light"
         title="Meta title"
         subtitle="Meta subtitle"
         backgroundURL="https://example.com/image.jpg"
       />
     )
 
-    const background = screen.getByText('Meta title').parentElement
-    const backgroundImage = background?.parentElement
+    const backgroundImage = screen.getByRole('presentation')
 
-    expect(background).toHaveStyle({
-      background: 'hsl(208, 7%, 98%, .8)'
-    })
-    expect(backgroundImage).toHaveStyle({
-      backgroundImage: 'url(https://example.com/image.jpg)'
-    })
+    expect(backgroundImage).toHaveAttribute(
+      'src',
+      'https://example.com/image.jpg'
+    )
+    expect(backgroundImage).toHaveStyle({ opacity: '0.2' })
   })
 })
