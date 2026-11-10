@@ -1,10 +1,5 @@
 import { styled } from '@/styled-system/jsx'
-import { small } from '../../elements'
+import { Span } from '../../elements'
+import { blockCodeLanguage } from './block-code-language.styles'
 
-const Span = styled('span', small)
-
-export const BlockCodeLanguage = styled(Span, {
-  base: {
-    color: 'gray.0'
-  }
-})
+export const BlockCodeLanguage = styled(Span, blockCodeLanguage)

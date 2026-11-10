@@ -1,11 +1,5 @@
 import { styled } from '@/styled-system/jsx'
 import { small } from '../../elements'
+import { blockCodeTitle } from './block-code-title.styles'
 
-const Strong = styled('strong', small)
-
-export const BlockCodeTitle = styled(Strong, {
-  base: {
-    flex: '1',
-    color: 'gray.0'
-  }
-})
+export const BlockCodeTitle = styled(styled('strong', small), blockCodeTitle)
