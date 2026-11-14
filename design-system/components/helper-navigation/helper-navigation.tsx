@@ -8,12 +8,12 @@ export const HelperNavigation = ({
   ariaLabel,
   lang,
   logoAriaLabel,
-  themeAriaLabel
+  themeDictionary
 }: HelperNavigationProps) => {
   return (
     <Nav aria-label={ariaLabel} width="responsive">
       <Logo ariaLabel={logoAriaLabel} lang={lang} />
-      <ThemeSwitch ariaLabel={themeAriaLabel} />
+      <ThemeSwitch dictionary={themeDictionary} />
     </Nav>
   )
 }
