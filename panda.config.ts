@@ -12,8 +12,8 @@ export default defineConfig({
   exclude: [],
   conditions: {
     extend: {
-      light: '[data-color-mode=light] &',
-      dark: '[data-color-mode=dark] &',
+      hasChecked: '&:has(:checked)',
+      hasFocusVisible: '&:has(:focus-visible)',
       userValid: '&:user-valid',
       userInvalid: '&:user-invalid',
       peerUserValid: '.peer:user-valid ~ &',
