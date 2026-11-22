@@ -5,4 +5,5 @@ import { button } from './button.styles'
 
 export const Button = styled('button', button)
 export const ButtonAnchor = styled('a', button)
+export const ButtonLabel = styled('label', button)
 export const ButtonLink = styled(NextLink, button)

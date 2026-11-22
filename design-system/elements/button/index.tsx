@@ -1,1 +1,1 @@
-export { Button, ButtonAnchor, ButtonLink } from './button'
+export { Button, ButtonAnchor, ButtonLabel, ButtonLink } from './button'
