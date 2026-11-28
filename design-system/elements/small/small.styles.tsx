@@ -42,6 +42,14 @@ export const small = cva({
         }
       }
     },
+    color: {
+      normal: {
+        color: 'gray.400'
+      },
+      contrast: {
+        color: 'gray.200'
+      }
+    },
     spacing: {
       normal: {
         letterSpacing: 'normal'
@@ -77,6 +85,7 @@ export const small = cva({
   },
   defaultVariants: {
     size: 's',
+    color: 'normal',
     spacing: 'normal',
     style: 'normal',
     marginTop: 'none'
