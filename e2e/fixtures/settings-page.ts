@@ -1,4 +1,4 @@
-import type { Dictionary, Locale, Theme } from '@/types'
+import type { Dictionary, Locale, Theme, ThemePreference } from '@/types'
 
 import { expect, type Locator, type Page } from '@playwright/test'
 
@@ -37,14 +37,9 @@ export class SettingsPage {
   private readonly contentType: string
 
   public heading: Locator
-  private themeButton: {
-    [key in Locale]: Locator
-  }
   private languageButton: {
     [key in Locale]: Locator
   }
-  private sunny: Locator
-  private moon: Locator
   private background: Locator
 
   constructor(public readonly page: Page) {
@@ -76,14 +71,6 @@ export class SettingsPage {
     }
     this.contentType = CONTENTTYPE
 
-    this.themeButton = {
-      en: this.page.getByRole('button', {
-        name: this.dictionary.en.component.themeSwitch.ariaLabel
-      }),
-      pl: this.page.getByRole('button', {
-        name: this.dictionary.pl.component.themeSwitch.ariaLabel
-      })
-    }
     this.languageButton = {
       en: this.page.getByRole('link', {
         name: getLocaleDisplayName('en')
@@ -92,14 +79,20 @@ export class SettingsPage {
         name: getLocaleDisplayName('pl')
       })
     }
-    this.sunny = this.page.getByTestId('sunny')
-    this.moon = this.page.getByTestId('moon')
     this.heading = this.page.getByRole('heading', { level: 1 })
     this.background = this.page.getByTestId('background')
   }
 
-  async switchTheme(lang: Locale = 'en') {
-    await this.themeButton[lang].click()
+  themeRadio(preference: ThemePreference, lang: Locale = 'en') {
+    return this.page.getByRole('radio', {
+      name: this.dictionary[lang].component.themeSwitch[preference]
+    })
+  }
+
+  async selectTheme(preference: ThemePreference, lang: Locale = 'en') {
+    await this.page
+      .locator('label', { has: this.themeRadio(preference, lang) })
+      .click()
   }
 
   async switchLanguage(lang: Locale) {
@@ -122,9 +115,12 @@ export class SettingsPage {
     return `${title} | ${this.dictionary[lang].layout.root.metadata.title}`
   }
 
-  async checkTheme(theme: Theme, lang: Locale = 'en') {
-    await expect(this.themeButton[lang]).toBeVisible()
-    await expect(theme === 'light' ? this.sunny : this.moon).toBeVisible()
+  async checkTheme(
+    theme: Theme,
+    preference: ThemePreference = 'system',
+    lang: Locale = 'en'
+  ) {
+    await expect(this.themeRadio(preference, lang)).toBeChecked()
     await expect(this.heading).toHaveCSS(
       'color',
       theme === 'light' ? this.theme.light.text : this.theme.dark.text
