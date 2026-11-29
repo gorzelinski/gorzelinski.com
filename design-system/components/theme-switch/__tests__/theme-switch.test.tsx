@@ -1,6 +1,7 @@
-import { cleanup, render, screen } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
+import dictionary from '@/dictionaries/en.json'
 import { useTheme } from '@/hooks'
 import { ThemeSwitch } from '../theme-switch'
 
@@ -9,6 +10,7 @@ vi.mock('@/hooks', () => ({
 }))
 
 const useThemeMock = vi.mocked(useTheme)
+const themeDictionary = dictionary.component.themeSwitch
 
 describe('ThemeSwitch', () => {
   afterEach(() => {
@@ -16,47 +18,59 @@ describe('ThemeSwitch', () => {
     vi.clearAllMocks()
   })
 
-  it('renders correctly', () => {
-    useThemeMock.mockReturnValue({ theme: 'light', toggleTheme: vi.fn() })
+  it('renders a labelled group with three radios', () => {
+    useThemeMock.mockReturnValue({ theme: 'system', setTheme: vi.fn() })
 
-    render(<ThemeSwitch ariaLabel="theme switch" />)
+    render(<ThemeSwitch dictionary={themeDictionary} />)
 
-    const button = screen.getByRole('button')
-    const icon = button.firstChild
+    const group = screen.getByRole('group', { name: 'Theme' })
+    const radios = screen.getAllByRole('radio')
 
-    expect(button).toBeInTheDocument()
-    expect(button).toHaveAttribute('aria-label', 'theme switch')
-    expect(button).toHaveAttribute('title', 'theme switch')
-    expect(icon).toBeInTheDocument()
+    expect(group).toBeInTheDocument()
+    expect(radios).toHaveLength(3)
+    expect(screen.getByRole('radio', { name: 'Light' })).toBeInTheDocument()
+    expect(screen.getByRole('radio', { name: 'Dark' })).toBeInTheDocument()
+    expect(screen.getByRole('radio', { name: 'System' })).toBeInTheDocument()
   })
 
-  it('shows the Sunny icon in light theme', () => {
-    useThemeMock.mockReturnValue({ theme: 'light', toggleTheme: vi.fn() })
+  it('checks the radio of the current theme', () => {
+    useThemeMock.mockReturnValue({ theme: 'dark', setTheme: vi.fn() })
 
-    render(<ThemeSwitch ariaLabel="theme switch" />)
+    render(<ThemeSwitch dictionary={themeDictionary} />)
 
-    expect(screen.getByTestId('sunny')).toHaveClass('op_1')
-    expect(screen.getByTestId('moon')).toHaveClass('op_0')
+    expect(screen.getByRole('radio', { name: 'Dark' })).toBeChecked()
+    expect(screen.getByRole('radio', { name: 'Light' })).not.toBeChecked()
+    expect(screen.getByRole('radio', { name: 'System' })).not.toBeChecked()
   })
 
-  it('shows the Moon icon in dark theme', () => {
-    useThemeMock.mockReturnValue({ theme: 'dark', toggleTheme: vi.fn() })
+  it('checks no radio while the theme is unknown', () => {
+    useThemeMock.mockReturnValue({ theme: null, setTheme: vi.fn() })
 
-    render(<ThemeSwitch ariaLabel="theme switch" />)
+    render(<ThemeSwitch dictionary={themeDictionary} />)
 
-    expect(screen.getByTestId('moon')).toHaveClass('op_1')
-    expect(screen.getByTestId('sunny')).toHaveClass('op_0')
+    screen
+      .getAllByRole('radio')
+      .forEach((radio) => expect(radio).not.toBeChecked())
   })
 
-  it('toggles the theme when clicked', () => {
-    const toggleTheme = vi.fn()
-    useThemeMock.mockReturnValue({ theme: 'light', toggleTheme })
+  it('sets the selected theme', () => {
+    const setTheme = vi.fn()
+    useThemeMock.mockReturnValue({ theme: 'system', setTheme })
 
-    render(<ThemeSwitch ariaLabel="theme switch" />)
+    render(<ThemeSwitch dictionary={themeDictionary} />)
 
-    const button = screen.getByRole('button')
-    button.click()
+    fireEvent.click(screen.getByRole('radio', { name: 'Light' }))
 
-    expect(toggleTheme).toHaveBeenCalledWith('light')
+    expect(setTheme).toHaveBeenCalledWith('light')
+  })
+
+  it('shows a tooltip on each option', () => {
+    useThemeMock.mockReturnValue({ theme: 'system', setTheme: vi.fn() })
+
+    render(<ThemeSwitch dictionary={themeDictionary} />)
+
+    expect(screen.getByTitle('Light')).toBeInTheDocument()
+    expect(screen.getByTitle('Dark')).toBeInTheDocument()
+    expect(screen.getByTitle('System')).toBeInTheDocument()
   })
 })
