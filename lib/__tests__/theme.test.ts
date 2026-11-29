@@ -1,33 +1,44 @@
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it } from 'vitest'
 
 import {
-  getCorrectTheme,
-  getThemeAttribute,
+  getStoredTheme,
   hslToRgb,
+  isTheme,
+  saveTheme,
   setThemeAttribute
 } from '../theme'
 
 describe('theme', () => {
-  describe('getCorrectTheme()', () => {
-    it('returns the light theme', () => {
-      expect(getCorrectTheme('light')).toBe('light')
+  afterEach(() => {
+    localStorage.clear()
+    document.documentElement.removeAttribute('data-color-mode')
+  })
+
+  describe('isTheme()', () => {
+    it('accepts light and dark', () => {
+      expect(isTheme('light')).toBe(true)
+      expect(isTheme('dark')).toBe(true)
     })
 
-    it('returns the dark theme', () => {
-      expect(getCorrectTheme('dark')).toBe('dark')
-    })
-
-    it('returns the default theme', () => {
-      expect(getCorrectTheme(null)).toBe('light')
-      expect(getCorrectTheme('wrong')).toBe('light')
+    it('rejects other values', () => {
+      expect(isTheme('system')).toBe(false)
+      expect(isTheme(null)).toBe(false)
     })
   })
 
-  describe('getThemeAttribute()', () => {
-    it('returns the theme attribute from the html element', () => {
-      document.documentElement.setAttribute('data-color-mode', 'dark')
+  describe('getStoredTheme()', () => {
+    it('returns the stored theme', () => {
+      localStorage.setItem('theme', 'dark')
 
-      expect(getThemeAttribute()).toBe('dark')
+      expect(getStoredTheme()).toBe('dark')
+    })
+
+    it('returns null when nothing or an invalid value is stored', () => {
+      expect(getStoredTheme()).toBeNull()
+
+      localStorage.setItem('theme', 'wrong')
+
+      expect(getStoredTheme()).toBeNull()
     })
   })
 
@@ -37,6 +48,36 @@ describe('theme', () => {
 
       expect(document.documentElement.getAttribute('data-color-mode')).toBe(
         'light'
+      )
+    })
+
+    it('removes the theme attribute for null', () => {
+      setThemeAttribute('dark')
+      setThemeAttribute(null)
+
+      expect(document.documentElement.hasAttribute('data-color-mode')).toBe(
+        false
+      )
+    })
+  })
+
+  describe('saveTheme()', () => {
+    it('stores an explicit theme and sets the attribute', () => {
+      saveTheme('dark')
+
+      expect(localStorage.getItem('theme')).toBe('dark')
+      expect(document.documentElement.getAttribute('data-color-mode')).toBe(
+        'dark'
+      )
+    })
+
+    it('clears the stored theme and the attribute for system', () => {
+      saveTheme('light')
+      saveTheme('system')
+
+      expect(localStorage.getItem('theme')).toBeNull()
+      expect(document.documentElement.hasAttribute('data-color-mode')).toBe(
+        false
       )
     })
   })
