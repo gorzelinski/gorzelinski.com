@@ -10,6 +10,7 @@ export {
   createLocaleWithTerritory,
   delocalizePath,
   getLocaleDisplayName,
+  getLocaleFromPath,
   isDefaultLocale,
   localizePath,
   localizeFileName,
@@ -27,8 +28,9 @@ export { getFormURL } from './newsletter'
 export { getScrollDirection, getScrollProgress, isNavbarHidden } from './scroll'
 export { capitalize, getTextFromChildren, slugify } from './string'
 export {
+  getStoredTheme,
   hslToRgb,
-  getCorrectTheme,
-  getThemeAttribute,
+  isTheme,
+  saveTheme,
   setThemeAttribute
 } from './theme'

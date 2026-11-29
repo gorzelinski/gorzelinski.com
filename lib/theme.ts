@@ -1,17 +1,34 @@
-import type { Theme } from '@/types'
+import type { Theme, ThemePreference } from '@/types'
 
 import { THEME } from '@/constants'
 
-export function getCorrectTheme(theme: string | null) {
-  return theme === 'light' || theme === 'dark' ? theme : 'light'
+export function isTheme(theme: string | null): theme is Theme {
+  return theme === 'light' || theme === 'dark'
 }
 
-export function getThemeAttribute() {
-  return document.documentElement.getAttribute(THEME.attribute) as Theme
+export function getStoredTheme(): Theme | null {
+  try {
+    const theme = localStorage.getItem(THEME.storageKey)
+    return isTheme(theme) ? theme : null
+  } catch {
+    return null
+  }
 }
 
-export function setThemeAttribute(theme: Theme) {
-  document.documentElement.setAttribute(THEME.attribute, theme)
+export function setThemeAttribute(theme: Theme | null) {
+  if (theme) document.documentElement.setAttribute(THEME.attribute, theme)
+  else document.documentElement.removeAttribute(THEME.attribute)
+}
+
+export function saveTheme(preference: ThemePreference) {
+  const theme = preference === 'system' ? null : preference
+
+  try {
+    if (theme) localStorage.setItem(THEME.storageKey, theme)
+    else localStorage.removeItem(THEME.storageKey)
+  } catch {}
+
+  setThemeAttribute(theme)
 }
 
 export function hslToRgb(hsl: string) {
