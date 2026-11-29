@@ -1,9 +1,6 @@
 import type { Locale } from '@/types'
 
-import { getCookie } from 'cookies-next/server'
-import { cookies } from 'next/headers'
-
-import { COOKIES, LINKS } from '@/constants'
+import { LINKS } from '@/constants'
 import {
   ButtonLink,
   ChevronForward,
@@ -16,10 +13,9 @@ import {
 import { localizePath } from '@/lib'
 import { getDictionary } from '@/scripts'
 import { VStack } from '@/styled-system/jsx'
+import { NotFoundContent } from './not-found-content'
 
-export default async function NotFound() {
-  const lang = ((await getCookie(COOKIES.locale, { cookies })) ||
-    'en') as Locale
+async function NotFoundSection({ lang }: { lang: Locale }) {
   const { page } = await getDictionary(lang)
 
   return (
@@ -43,5 +39,16 @@ export default async function NotFound() {
         </ButtonLink>
       </VStack>
     </Section>
+  )
+}
+
+export default function NotFound() {
+  return (
+    <NotFoundContent
+      contents={{
+        en: <NotFoundSection lang="en" />,
+        pl: <NotFoundSection lang="pl" />
+      }}
+    />
   )
 }
