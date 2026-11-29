@@ -10,6 +10,14 @@ export function isDefaultLocale(
   return locale === defaultLocale
 }
 
+export function getLocaleFromPath(path: string): Locale {
+  const locale = i18n.locales.find(
+    (locale) => path === `/${locale}` || path.startsWith(`/${locale}/`)
+  )
+
+  return locale ?? i18n.defaultLocale
+}
+
 export function localizePath(
   path: string,
   locale: Locale,
