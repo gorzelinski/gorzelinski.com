@@ -6,7 +6,7 @@ import { HelperNavigation } from '../helper-navigation'
 
 vi.mock('@/hooks', () => ({
   useTheme: () => ({
-    theme: 'light',
+    theme: 'system',
     setTheme: vi.fn()
   })
 }))
