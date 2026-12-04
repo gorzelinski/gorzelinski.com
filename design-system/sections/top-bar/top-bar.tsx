@@ -24,7 +24,7 @@ export const TopBar = ({ lang, dictionary }: TopBarProps) => {
         ariaLabel={component.helperNavigation.ariaLabel}
         lang={lang}
         logoAriaLabel={layout.root.metadata.title}
-        themeAriaLabel={component.themeSwitch.ariaLabel}
+        themeDictionary={component.themeSwitch}
       />
       <MainNavigation
         ariaLabel={component.mainNavigation.ariaLabel}

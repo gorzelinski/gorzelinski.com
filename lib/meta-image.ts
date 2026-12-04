@@ -3,16 +3,12 @@ import type { Metadata } from 'next'
 import type { Locale, MetaImageProps } from '@/types'
 
 import { CONTENTTYPE, OPENGRAPH, TWITTER } from '@/constants'
-import { getCorrectTheme } from './theme'
 
 type MetaImageResponse =
   | NonNullable<Metadata['openGraph']>['images']
   | NonNullable<Metadata['twitter']>['images']
 
-type MetaImageParams = Pick<
-  MetaImageProps,
-  'title' | 'subtitle' | Partial<'theme'> | Partial<'backgroundURL'>
-> & {
+type MetaImageParams = MetaImageProps & {
   alt: string
 }
 
@@ -21,13 +17,12 @@ export function getMetaImage(
   lang: Locale,
   params: MetaImageParams
 ): MetaImageResponse {
-  const { theme, title, subtitle, backgroundURL, alt } = params
+  const { title, subtitle, backgroundURL, alt } = params
 
   const searchParams = new URLSearchParams()
 
   searchParams.set('title', title)
   searchParams.set('subtitle', subtitle)
-  searchParams.set('theme', getCorrectTheme(theme))
 
   if (backgroundURL) searchParams.set('backgroundURL', backgroundURL)
 

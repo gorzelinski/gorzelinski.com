@@ -4,7 +4,6 @@ import { sharedTransitionProperties } from '../../utils'
 export const small = cva({
   base: {
     display: 'inline-block',
-    color: 'gray.400',
     fontFamily: 'heading',
     fontWeight: 'medium',
     textWrap: 'balance',
@@ -42,6 +41,17 @@ export const small = cva({
         }
       }
     },
+    color: {
+      subtle: {
+        color: 'gray.400'
+      },
+      normal: {
+        color: 'gray.200'
+      },
+      contrast: {
+        color: 'gray.0'
+      }
+    },
     spacing: {
       normal: {
         letterSpacing: 'normal'
@@ -77,6 +87,7 @@ export const small = cva({
   },
   defaultVariants: {
     size: 's',
+    color: 'subtle',
     spacing: 'normal',
     style: 'normal',
     marginTop: 'none'

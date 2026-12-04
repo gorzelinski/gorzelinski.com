@@ -2,39 +2,34 @@
 import type { ThemeSwitchProps } from './theme-switch.types'
 
 import { useTheme } from '@/hooks'
-import { Button } from '../../elements'
-import { Moon, Sunny } from '../../icons'
+import { ButtonLabel, Fieldset, Legend, Radio, Span } from '../../elements'
+import { THEME_OPTIONS } from './theme-switch.constants'
+import { themeSegment, themeSwitch } from './theme-switch.styles'
 
-export const ThemeSwitch = ({ ariaLabel }: ThemeSwitchProps) => {
-  const { theme, toggleTheme } = useTheme()
-  const isLight = theme === 'light'
+export const ThemeSwitch = ({ dictionary }: ThemeSwitchProps) => {
+  const { theme, setTheme } = useTheme()
 
   return (
-    <Button
-      variant="icon"
-      aria-label={ariaLabel}
-      title={ariaLabel}
-      onClick={() => toggleTheme(theme)}
-      position="relative"
-    >
-      <Sunny
-        data-testid="sunny"
-        transition="crossfade"
-        opacity={isLight ? '1' : '0'}
-        scale={isLight ? '1' : '0.5'}
-        filter={isLight ? 'blur(0px)' : 'blur(4px)'}
-      />
-      <Moon
-        data-testid="moon"
-        transition="crossfade"
-        position="absolute"
-        top="50%"
-        left="50%"
-        translate="-50% -50%"
-        opacity={isLight ? '0' : '1'}
-        scale={isLight ? '0.5' : '1'}
-        filter={isLight ? 'blur(4px)' : 'blur(0px)'}
-      />
-    </Button>
+    <Fieldset css={themeSwitch}>
+      <Legend srOnly>{dictionary.legend}</Legend>
+      {THEME_OPTIONS.map(({ value, Icon }) => (
+        <ButtonLabel
+          key={value}
+          variant="icon"
+          title={dictionary[value]}
+          css={themeSegment.raw({ value })}
+        >
+          <Radio
+            srOnly
+            name="theme"
+            value={value}
+            checked={theme === value}
+            onChange={() => setTheme(value)}
+          />
+          <Icon />
+          <Span srOnly>{dictionary[value]}</Span>
+        </ButtonLabel>
+      ))}
+    </Fieldset>
   )
 }

@@ -11,8 +11,8 @@ vi.mock('next/navigation', () => ({
 
 vi.mock('@/hooks', () => ({
   useTheme: () => ({
-    theme: 'light',
-    toggleTheme: vi.fn()
+    theme: 'system',
+    setTheme: vi.fn()
   })
 }))
 
@@ -35,7 +35,7 @@ describe('TopBar', () => {
 
     const navs = screen.getAllByRole('navigation')
     const logo = screen.getByText('MG')
-    const themeSwitch = screen.getByRole('button', { name: 'Change theme' })
+    const themeSwitch = screen.getByRole('group', { name: 'Theme' })
     const portfolio = screen.getByText('Portfolio')
     const about = screen.getByText('About')
     const blog = screen.getByText('Blog')

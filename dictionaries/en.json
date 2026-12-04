@@ -48,7 +48,10 @@
       "ariaLabel": "Main navigation"
     },
     "themeSwitch": {
-      "ariaLabel": "Change theme"
+      "legend": "Theme",
+      "light": "Light",
+      "dark": "Dark",
+      "system": "System"
     },
     "toc": {
       "ariaLabel": "Table of contents"
@@ -112,7 +115,7 @@
         "title": "About",
         "description": "Hi, I am Matthew. I am a software engineer with polymath aspirations.",
         "image": {
-          "alt": "There is a stack of three elements: my profile picture as a round logo, my full name as a title, and the text 'About.' The color of the texts and background depends on the theme selected, but the palette is grayish and minimalistic."
+          "alt": "There is a stack of three elements: my profile picture as a round logo, my full name as a title, and the text 'About.' The texts are dark on a light background, and the palette is grayish and minimalistic."
         }
       },
       "heading": "About Me",
@@ -403,7 +406,7 @@
         "title": "Blog",
         "description": "I write about design, web development, tech, science, and other nerdy stuff I'm currently interested in.",
         "image": {
-          "alt": "There is a stack of three elements: my profile picture as a round logo, my full name as a title, and the text 'Blog.' The color of the texts and background depends on the theme selected, but the palette is grayish and minimalistic."
+          "alt": "There is a stack of three elements: my profile picture as a round logo, my full name as a title, and the text 'Blog.' The texts are dark on a light background, and the palette is grayish and minimalistic."
         }
       },
       "heading": "Blog",
@@ -424,7 +427,7 @@
         "title": "I create things on the Internet",
         "description": "I design and code personalized websites, ensuring a professional online presence for individuals and small businesses. I help them step into the XXI century.",
         "image": {
-          "alt": "There is a stack of three elements: my profile picture as a round logo, my full name as a title, and the text 'I create things on the Internet.' The color of the texts and background depends on the theme selected, but the palette is grayish and minimalistic."
+          "alt": "There is a stack of three elements: my profile picture as a round logo, my full name as a title, and the text 'I create things on the Internet.' The texts are dark on a light background, and the palette is grayish and minimalistic."
         }
       },
       "landing": {
@@ -484,7 +487,7 @@
         "title": "Portfolio",
         "description": "I design and code websites for my clients. Here is a little showcase of my work.",
         "image": {
-          "alt": "There is a stack of three elements: my profile picture as a round logo, my full name as a title, and the text 'Portfolio.' The color of the texts and background depends on the theme selected, but the palette is grayish and minimalistic."
+          "alt": "There is a stack of three elements: my profile picture as a round logo, my full name as a title, and the text 'Portfolio.' The texts are dark on a light background, and the palette is grayish and minimalistic."
         }
       },
       "heading": "Portfolio",
@@ -502,7 +505,7 @@
         "title": "Subscription Confirmed",
         "description": "If you see this page, it means you have successfully confirmed your subscription to my newsletter. Congratulations!",
         "image": {
-          "alt": "There is a stack of three elements: my profile picture as a round logo, my full name as a title, and the text 'Subscription Confirmed.' The color of the texts and background depends on the theme selected, but the palette is grayish and minimalistic."
+          "alt": "There is a stack of three elements: my profile picture as a round logo, my full name as a title, and the text 'Subscription Confirmed.' The texts are dark on a light background, and the palette is grayish and minimalistic."
         }
       },
       "heading": "Subscription Confirmed!",
@@ -513,7 +516,7 @@
         "title": "What I Use?",
         "description": "Anticipating any questions, I have decided to create separate page with the specifics of software and hardware I use.",
         "image": {
-          "alt": "There is a stack of three elements: my profile picture as a round logo, my full name as a title, and the text 'What I Use?' The color of the texts and background depends on the theme selected, but the palette is grayish and minimalistic."
+          "alt": "There is a stack of three elements: my profile picture as a round logo, my full name as a title, and the text 'What I Use?' The texts are dark on a light background, and the palette is grayish and minimalistic."
         }
       }
     },

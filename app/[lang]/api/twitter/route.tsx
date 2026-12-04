@@ -3,14 +3,12 @@ import React from 'react'
 
 import { TWITTER } from '@/constants'
 import { MetaImage } from '@/design-system'
-import { getCorrectTheme } from '@/lib'
 import { getMetaFont } from '@/scripts'
 
 export async function GET(request: Request) {
   try {
     const { searchParams } = new URL(request.url)
 
-    const theme = getCorrectTheme(searchParams.get('theme'))
     const title = searchParams.get('title')!
     const subtitle = searchParams.get('subtitle')!
     const backgroundURL = searchParams.get('backgroundURL') || undefined
@@ -27,7 +25,6 @@ export async function GET(request: Request) {
     return new ImageResponse(
       (
         <MetaImage
-          theme={theme}
           title={title}
           subtitle={subtitle}
           backgroundURL={backgroundURL}

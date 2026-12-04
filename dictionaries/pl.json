@@ -48,7 +48,10 @@
       "ariaLabel": "Główna nawigacja"
     },
     "themeSwitch": {
-      "ariaLabel": "Zmień motyw"
+      "legend": "Motyw",
+      "light": "Jasny",
+      "dark": "Ciemny",
+      "system": "Systemowy"
     },
     "toc": {
       "ariaLabel": "Spis treści"
@@ -112,7 +115,7 @@
         "title": "O mnie",
         "description": "Cześć, jestem Mateusz. Jestem inżynierem oprogramowania o erudycyjnych aspiracjach.",
         "image": {
-          "alt": "Na zdjęciu widać stos złożony z trzech elementów: mojego zdjęcia profilowego jako okrągłego logo, mojego imienia i nazwiska jako tytułu i tekstu 'O mnie'. Kolory tekstów i tła zależą od wybranego motywu, ale generalnie paleta kolorów jest szarawa i minimalistyczna."
+          "alt": "Na zdjęciu widać stos złożony z trzech elementów: mojego zdjęcia profilowego jako okrągłego logo, mojego imienia i nazwiska jako tytułu i tekstu 'O mnie'. Teksty są ciemne na jasnym tle, a paleta kolorów jest szarawa i minimalistyczna."
         }
       },
       "heading": "O mnie",
@@ -402,7 +405,7 @@
         "title": "Blog",
         "description": "Piszę o projektowaniu, web developmencie, technologii, nauce i innych nerdowskich rzeczach, które aktualnie mnie interesują.",
         "image": {
-          "alt": "Na zdjęciu widać stos złożony z trzech elementów: mojego zdjęcia profilowego jako okrągłego logo, mojego imienia i nazwiska jako tytułu i tekstu 'Blog'. Kolory tekstów i tła zależą od wybranego motywu, ale generalnie paleta kolorów jest szarawa i minimalistyczna."
+          "alt": "Na zdjęciu widać stos złożony z trzech elementów: mojego zdjęcia profilowego jako okrągłego logo, mojego imienia i nazwiska jako tytułu i tekstu 'Blog'. Teksty są ciemne na jasnym tle, a paleta kolorów jest szarawa i minimalistyczna."
         }
       },
       "heading": "Blog",
@@ -423,7 +426,7 @@
         "title": "Tworzę rzeczy w Internecie",
         "description": "Projektuję i koduję spersonalizowane strony internetowe, zapewniając profesjonalny wizerunek online - małym firmom i jednostkom. Pomagam im wkroczyć w XXI wiek.",
         "image": {
-          "alt": "Na zdjęciu widać stos złożony z trzech elementów: mojego zdjęcia profilowego jako okrągłego logo, mojego imienia i nazwiska jako tytułu i tekstu 'Tworzę rzeczy w internecie'. Kolory tekstów i tła zależą od wybranego motywu, ale generalnie paleta kolorów jest szarawa i minimalistyczna."
+          "alt": "Na zdjęciu widać stos złożony z trzech elementów: mojego zdjęcia profilowego jako okrągłego logo, mojego imienia i nazwiska jako tytułu i tekstu 'Tworzę rzeczy w internecie'. Teksty są ciemne na jasnym tle, a paleta kolorów jest szarawa i minimalistyczna."
         }
       },
       "landing": {
@@ -483,7 +486,7 @@
         "title": "Portfolio",
         "description": "Projektuję i koduję strony internetowe dla moich klientów. Oto mała wystawa mojej pracy.",
         "image": {
-          "alt": "Na zdjęciu widać stos złożony z trzech elementów: mojego zdjęcia profilowego jako okrągłego logo, mojego imienia i nazwiska jako tytułu i tekstu 'Portfolio'. Kolory tekstów i tła zależą od wybranego motywu, ale generalnie paleta kolorów jest szarawa i minimalistyczna."
+          "alt": "Na zdjęciu widać stos złożony z trzech elementów: mojego zdjęcia profilowego jako okrągłego logo, mojego imienia i nazwiska jako tytułu i tekstu 'Portfolio'. Teksty są ciemne na jasnym tle, a paleta kolorów jest szarawa i minimalistyczna."
         }
       },
       "heading": "Portfolio",
@@ -501,7 +504,7 @@
         "title": "Subskrypcja potwierdzona",
         "description": "Jeśli widzisz tę stronę, to znaczy, że oficjalnie potwierdziłeś subskrybcję i jesteś na liście mojego newslettera. Gratulacje!",
         "image": {
-          "alt": "Na zdjęciu widać stos złożony z trzech elementów: mojego zdjęcia profilowego jako okrągłego logo, mojego imienia i nazwiska jako tytułu i tekstu 'Subskrypcja potwierdzona'. Kolory tekstów i tła zależą od wybranego motywu, ale generalnie paleta kolorów jest szarawa i minimalistyczna."
+          "alt": "Na zdjęciu widać stos złożony z trzech elementów: mojego zdjęcia profilowego jako okrągłego logo, mojego imienia i nazwiska jako tytułu i tekstu 'Subskrypcja potwierdzona'. Teksty są ciemne na jasnym tle, a paleta kolorów jest szarawa i minimalistyczna."
         }
       },
       "heading": "Subskrypcja potwierdzona!",
@@ -512,7 +515,7 @@
         "title": "Czego używam?",
         "description": "Wyprzedzając pytania postanowiłem, że zrobię osobną stronę ze szczegółami technologii i gadżetów, których używam.",
         "image": {
-          "alt": "Na zdjęciu widać stos złożony z trzech elementów: mojego zdjęcia profilowego jako okrągłego logo, mojego imienia i nazwiska jako tytułu i tekstu 'Czego używam?'. Kolory tekstów i tła zależą od wybranego motywu, ale generalnie paleta kolorów jest szarawa i minimalistyczna."
+          "alt": "Na zdjęciu widać stos złożony z trzech elementów: mojego zdjęcia profilowego jako okrągłego logo, mojego imienia i nazwiska jako tytułu i tekstu 'Czego używam?'. Teksty są ciemne na jasnym tle, a paleta kolorów jest szarawa i minimalistyczna."
         }
       }
     },

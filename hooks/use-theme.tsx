@@ -1,45 +1,47 @@
-import type { Theme } from '@/types'
+import type { ThemePreference } from '@/types'
 
-import { hasCookie, setCookie } from 'cookies-next'
-import { useEffect, useState } from 'react'
+import { useSyncExternalStore } from 'react'
 
-import { COOKIES, THEME } from '@/constants'
-import { getThemeAttribute, setThemeAttribute } from '@/lib'
+import { THEME } from '@/constants'
+import { getStoredTheme, saveTheme, setThemeAttribute } from '@/lib'
 
-export function useTheme() {
-  const [theme, setTheme] = useState<Theme>('light')
+const listeners = new Set<() => void>()
 
-  const saveTheme = (theme: Theme) => {
-    setTheme(theme)
-    setThemeAttribute(theme)
-    setCookie(COOKIES.theme, theme, {
-      sameSite: 'lax'
-    })
+let unsavedPreference: ThemePreference | null = null
+
+function subscribe(onChange: () => void) {
+  const handleStorage = (event: StorageEvent) => {
+    if (event.key !== null && event.key !== THEME.storageKey) return
+
+    unsavedPreference = null
+    setThemeAttribute(getStoredTheme())
+    onChange()
   }
 
-  const toggleTheme = (theme: Theme): void =>
-    theme === 'light' ? saveTheme('dark') : saveTheme('light')
+  listeners.add(onChange)
+  window.addEventListener('storage', handleStorage)
 
-  useEffect(() => {
-    const savedTheme = getThemeAttribute()
-    setTheme(savedTheme)
+  return () => {
+    listeners.delete(onChange)
+    window.removeEventListener('storage', handleStorage)
+  }
+}
 
-    if (!hasCookie(COOKIES.theme)) {
-      setCookie(COOKIES.theme, savedTheme, {
-        sameSite: 'lax'
-      })
-    }
+function getSnapshot(): ThemePreference {
+  return unsavedPreference ?? getStoredTheme() ?? 'system'
+}
 
-    const listenOsThemeChange = (event: MediaQueryListEvent) => {
-      saveTheme(event.matches ? 'light' : 'dark')
-    }
+function getServerSnapshot() {
+  return null
+}
 
-    const mediaQueryList = window.matchMedia(THEME.osMedia)
-    mediaQueryList.addEventListener('change', listenOsThemeChange)
-    return () => {
-      mediaQueryList.removeEventListener('change', listenOsThemeChange)
-    }
-  }, [])
+export function useTheme() {
+  const theme = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot)
 
-  return { theme, toggleTheme }
+  const setTheme = (nextPreference: ThemePreference) => {
+    unsavedPreference = saveTheme(nextPreference) ? null : nextPreference
+    listeners.forEach((listener) => listener())
+  }
+
+  return { theme, setTheme }
 }

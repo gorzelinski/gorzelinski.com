@@ -32,7 +32,6 @@
   "dependencies": {
     "@formatjs/intl-localematcher": "^0.6.2",
     "@vercel/analytics": "^1.5.0",
-    "cookies-next": "^6.1.1",
     "eslint-config-prettier": "^10.1.8",
     "hast-util-to-jsx-runtime": "^2.3.6",
     "negotiator": "^1.0.0",
@@ -58,7 +57,7 @@
     "@axe-core/playwright": "^4.11.0",
     "@eslint/eslintrc": "^3.3.1",
     "@pandacss/dev": "^1.4.3",
-    "@playwright/test": "^1.60.0",
+    "@playwright/test": "^1.65.2",
     "@shikijs/transformers": "^3.13.0",
     "@testing-library/dom": "^10.4.1",
     "@testing-library/jest-dom": "^6.9.1",

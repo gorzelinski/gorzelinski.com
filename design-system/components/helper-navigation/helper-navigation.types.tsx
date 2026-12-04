@@ -1,8 +1,8 @@
-import type { Locale } from '@/types'
+import type { Dictionary, Locale } from '@/types'
 
 export type HelperNavigationProps = {
   ariaLabel: string
   lang: Locale
   logoAriaLabel: string
-  themeAriaLabel: string
+  themeDictionary: Dictionary['component']['themeSwitch']
 }

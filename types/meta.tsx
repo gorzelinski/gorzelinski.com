@@ -1,5 +1,3 @@
-import type { Theme } from '@/types'
-
 export type MetaFontOptions = {
   data: ArrayBuffer
   name: string
@@ -10,6 +8,5 @@ export type MetaFontOptions = {
 export type MetaImageProps = {
   title: string
   subtitle: string
-  theme: Theme
   backgroundURL?: string
 }

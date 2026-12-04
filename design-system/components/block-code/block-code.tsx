@@ -44,7 +44,7 @@ export async function BlockCode(props: BlockCodeProps) {
           css={css}
         >
           <BlockCodeHeader>
-            {title ? <BlockCodeTitle>{title}</BlockCodeTitle> : null}
+            {title ? <BlockCodeTitle flex="1">{title}</BlockCodeTitle> : null}
             <BlockCodeLanguage>
               {isTerminal(language) ? '🔴  🟡  🟢' : language.toUpperCase()}
             </BlockCodeLanguage>

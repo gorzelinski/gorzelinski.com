@@ -10,7 +10,7 @@ export const button = cva({
     fontWeight: 'medium',
     letterSpacing: 'wide',
     textDecoration: 'none',
-    transitionProperty: 'background-color, color',
+    transitionProperty: 'background-color, box-shadow, color',
     ...sharedTransitionProperties,
     cursor: 'pointer',
     _disabled: {
@@ -99,6 +99,10 @@ export const button = cva({
           outline: 'primary.regular',
           outlineOffset: '2xs'
         },
+        _hasFocusVisible: {
+          outline: 'primary.regular',
+          outlineOffset: '2xs'
+        },
         _active: {
           backgroundColor: 'primary.100'
         },
@@ -123,6 +127,10 @@ export const button = cva({
           outline: 'primary.regular',
           outlineOffset: '2xs'
         },
+        _hasFocusVisible: {
+          outline: 'primary.regular',
+          outlineOffset: '2xs'
+        },
         _active: {
           backgroundColor: 'primary.100',
           color: 'gray.900'
@@ -141,6 +149,10 @@ export const button = cva({
           color: 'primary.300'
         },
         _focusVisible: {
+          outline: 'primary.regular',
+          outlineOffset: '2xs'
+        },
+        _hasFocusVisible: {
           outline: 'primary.regular',
           outlineOffset: '2xs'
         },
@@ -164,6 +176,10 @@ export const button = cva({
           outline: 'gray.regular',
           outlineOffset: '2xs'
         },
+        _hasFocusVisible: {
+          outline: 'gray.regular',
+          outlineOffset: '2xs'
+        },
         _active: {
           color: 'gray.50'
         },
@@ -172,6 +188,10 @@ export const button = cva({
           '-webkit-text-stroke-width': 'token(spacing.4xs)'
         },
         '&.active': {
+          color: 'gray.50',
+          '-webkit-text-stroke-width': 'token(spacing.4xs)'
+        },
+        _hasChecked: {
           color: 'gray.50',
           '-webkit-text-stroke-width': 'token(spacing.4xs)'
         },
@@ -194,9 +214,18 @@ export const button = cva({
           outline: 'gray.regular',
           outlineOffset: '2xs'
         },
+        _hasFocusVisible: {
+          outline: 'gray.regular',
+          outlineOffset: '2xs'
+        },
         _active: {
           backgroundColor: 'gray.500',
           color: 'gray.100'
+        },
+        _hasChecked: {
+          backgroundColor: 'gray.900',
+          color: 'gray.50',
+          boxShadow: 'neumorphism.closest'
         },
         _disabled: {
           backgroundColor: 'gray.900',

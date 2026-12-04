@@ -4,6 +4,7 @@ import {
   createLocaleWithTerritory,
   delocalizePath,
   getLocaleDisplayName,
+  getLocaleFromPath,
   isDefaultLocale,
   localizeFileName,
   localizePath,
@@ -22,6 +23,20 @@ describe('i18n', () => {
 
     it('should return false if locale is not default and default locale is provided', () => {
       expect(isDefaultLocale('pl', 'en')).toBe(false)
+    })
+  })
+
+  describe('getLocaleFromPath()', () => {
+    it('returns the locale from the path prefix', () => {
+      expect(getLocaleFromPath('/pl')).toBe('pl')
+      expect(getLocaleFromPath('/pl/blog/')).toBe('pl')
+      expect(getLocaleFromPath('/en/about')).toBe('en')
+    })
+
+    it('returns the default locale for paths without a prefix', () => {
+      expect(getLocaleFromPath('/')).toBe('en')
+      expect(getLocaleFromPath('/blog/missing')).toBe('en')
+      expect(getLocaleFromPath('/plants')).toBe('en')
     })
   })
 
