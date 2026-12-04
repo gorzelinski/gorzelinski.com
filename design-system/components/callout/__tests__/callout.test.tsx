@@ -43,4 +43,16 @@ describe('Callout', () => {
 
     expect(screen.getByText('Title')).toBeInTheDocument()
   })
+
+  it('names the note after its title', () => {
+    render(<Callout title="Title">Children</Callout>)
+
+    expect(screen.getByRole('note', { name: 'Title' })).toBeInTheDocument()
+  })
+
+  it('renders the title as a paragraph, not a heading', () => {
+    render(<Callout title="Title">Children</Callout>)
+
+    expect(screen.getByText('Title').tagName).toBe('P')
+  })
 })
