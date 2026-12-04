@@ -1,6 +1,6 @@
 import { act, cleanup, renderHook } from '@testing-library/react'
 import { renderToString } from 'react-dom/server'
-import { afterEach, describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import { useTheme } from '../use-theme'
 
@@ -18,6 +18,7 @@ describe('useTheme', () => {
     cleanup()
     localStorage.clear()
     document.documentElement.removeAttribute('data-color-mode')
+    vi.restoreAllMocks()
   })
 
   it('returns system when nothing is stored', () => {
@@ -65,6 +66,21 @@ describe('useTheme', () => {
     expect(result.current.theme).toBe('system')
     expect(localStorage.getItem('theme')).toBeNull()
     expect(getAttribute()).toBeNull()
+  })
+
+  it('keeps the selected theme when localStorage writes fail', () => {
+    vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+      throw new DOMException('QuotaExceededError')
+    })
+    const { result } = renderHook(() => useTheme())
+
+    act(() => {
+      result.current.setTheme('dark')
+    })
+
+    expect(result.current.theme).toBe('dark')
+    expect(localStorage.getItem('theme')).toBeNull()
+    expect(getAttribute()).toBe('dark')
   })
 
   it('updates every subscriber when the theme changes', () => {
