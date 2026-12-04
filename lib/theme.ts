@@ -20,15 +20,19 @@ export function setThemeAttribute(theme: Theme | null) {
   else document.documentElement.removeAttribute(THEME.attribute)
 }
 
-export function saveTheme(preference: ThemePreference) {
+export function saveTheme(preference: ThemePreference): boolean {
   const theme = preference === 'system' ? null : preference
+  let isSaved = true
 
   try {
     if (theme) localStorage.setItem(THEME.storageKey, theme)
     else localStorage.removeItem(THEME.storageKey)
-  } catch {}
+  } catch {
+    isSaved = false
+  }
 
   setThemeAttribute(theme)
+  return isSaved
 }
 
 export function hslToRgb(hsl: string) {

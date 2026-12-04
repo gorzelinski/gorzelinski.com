@@ -16,9 +16,14 @@ const dispatchStorage = (key: string | null) => {
 describe('useTheme', () => {
   afterEach(() => {
     cleanup()
+    vi.restoreAllMocks()
+    const { result } = renderHook(() => useTheme())
+    act(() => {
+      result.current.setTheme('system')
+    })
+    cleanup()
     localStorage.clear()
     document.documentElement.removeAttribute('data-color-mode')
-    vi.restoreAllMocks()
   })
 
   it('returns system when nothing is stored', () => {
@@ -80,6 +85,23 @@ describe('useTheme', () => {
 
     expect(result.current.theme).toBe('dark')
     expect(localStorage.getItem('theme')).toBeNull()
+    expect(getAttribute()).toBe('dark')
+  })
+
+  it('keeps the selected theme after remounting when writes fail', () => {
+    vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+      throw new DOMException('QuotaExceededError')
+    })
+    const first = renderHook(() => useTheme())
+
+    act(() => {
+      first.result.current.setTheme('dark')
+    })
+    first.unmount()
+
+    const { result } = renderHook(() => useTheme())
+
+    expect(result.current.theme).toBe('dark')
     expect(getAttribute()).toBe('dark')
   })
 
