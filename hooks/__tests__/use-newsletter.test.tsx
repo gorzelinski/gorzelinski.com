@@ -1,4 +1,5 @@
 import { act, renderHook, waitFor } from '@testing-library/react'
+import { startTransition } from 'react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { useNewsletter } from '../use-newsletter'
@@ -51,7 +52,9 @@ describe('useNewsletter', () => {
 
     const formData = createFormData({ email_address: 'test@example.com' })
 
-    await act(() => result.current.formAction(formData))
+    await act(async () => {
+      startTransition(() => result.current.formAction(formData))
+    })
 
     await waitFor(() => {
       expect(result.current.state).toEqual({ status: 'success' })
@@ -79,7 +82,9 @@ describe('useNewsletter', () => {
 
     const formData = createFormData({ email_address: 'test@example.com' })
 
-    await act(() => result.current.formAction(formData))
+    await act(async () => {
+      startTransition(() => result.current.formAction(formData))
+    })
 
     await waitFor(() => {
       expect(result.current.state).toEqual({
@@ -99,7 +104,9 @@ describe('useNewsletter', () => {
 
     const formData = createFormData({ email_address: 'test@example.com' })
 
-    await act(() => result.current.formAction(formData))
+    await act(async () => {
+      startTransition(() => result.current.formAction(formData))
+    })
 
     await waitFor(() => {
       expect(result.current.state).toEqual({ status: 'error' })
@@ -113,7 +120,9 @@ describe('useNewsletter', () => {
 
     const formData = createFormData({ email_address: 'test@example.com' })
 
-    await act(() => result.current.formAction(formData))
+    await act(async () => {
+      startTransition(() => result.current.formAction(formData))
+    })
 
     await waitFor(() => {
       expect(result.current.state).toEqual({ status: 'error' })
@@ -130,7 +139,9 @@ describe('useNewsletter', () => {
 
     const formData = createFormData({ email_address: 'test@example.com' })
 
-    await act(() => result.current.formAction(formData))
+    await act(async () => {
+      startTransition(() => result.current.formAction(formData))
+    })
 
     await waitFor(() => {
       expect(mockFetch).toHaveBeenCalledWith(FORM_URL_PL, {
@@ -153,7 +164,9 @@ describe('useNewsletter', () => {
 
     const formData = createFormData({ email_address: 'test@example.com' })
 
-    await act(() => result.current.formAction(formData))
+    await act(async () => {
+      startTransition(() => result.current.formAction(formData))
+    })
 
     await waitFor(() => {
       expect(result.current.state).toEqual({ status: 'error' })
@@ -170,7 +183,9 @@ describe('useNewsletter', () => {
 
     const formData = createFormData({ email_address: 'test@example.com' })
 
-    await act(() => result.current.formAction(formData))
+    await act(async () => {
+      startTransition(() => result.current.formAction(formData))
+    })
 
     await waitFor(() => {
       expect(result.current.state).toEqual({ status: 'error' })
@@ -189,11 +204,38 @@ describe('useNewsletter', () => {
       email_address: 'test@example.com'
     })
 
-    await act(() => result.current.formAction(formData))
+    await act(async () => {
+      startTransition(() => result.current.formAction(formData))
+    })
 
     await waitFor(() => {
       const submittedBody = mockFetch.mock.calls[0][1].body as FormData
       expect(submittedBody.get('email_address')).toBe('test@example.com')
     })
+  })
+
+  it('is pending while the subscription request is in flight', async () => {
+    let resolveFetch!: (value: {
+      json: () => Promise<{ status: string }>
+    }) => void
+    mockFetch.mockReturnValue(
+      new Promise((resolve) => {
+        resolveFetch = resolve
+      })
+    )
+
+    const { result } = renderHook(() => useNewsletter('en'))
+
+    act(() => {
+      startTransition(() => result.current.formAction(createFormData()))
+    })
+    expect(result.current.isPending).toBe(true)
+
+    await act(async () => {
+      resolveFetch({ json: async () => ({ status: 'success' }) })
+    })
+
+    expect(result.current.isPending).toBe(false)
+    expect(result.current.state).toEqual({ status: 'success' })
   })
 })
