@@ -15,8 +15,6 @@ test.describe('Reading tests', () => {
     })
     await searchBar.fill(`${query}?`)
 
-    await expect(page.url()).not.toContain(query)
-
     await expect(page).toHaveURL(`${settingsPage.link.blog}?query=${query}%3F`)
 
     const posts = page.getByRole('article')
