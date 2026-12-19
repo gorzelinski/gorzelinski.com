@@ -21,9 +21,4 @@ export type SearchPageProps = PageProps & {
 }
 
 export type Pages = (typeof LINKS)[
-  | 'home'
-  | 'portfolio'
-  | 'about'
-  | 'blog'
-  | 'uses'
-  | 'subscriptionConfirmed']
+  'home' | 'portfolio' | 'about' | 'blog' | 'uses' | 'subscriptionConfirmed']
