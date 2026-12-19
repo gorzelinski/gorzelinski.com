@@ -96,6 +96,7 @@ export class SettingsPage {
   }
 
   async switchLanguage(lang: Locale) {
+    await this.languageButton[lang].scrollIntoViewIfNeeded()
     await this.languageButton[lang].click()
   }
 
