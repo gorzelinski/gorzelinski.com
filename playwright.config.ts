@@ -14,7 +14,7 @@ export default defineConfig({
   ],
   use: {
     baseURL: getAbsoluteURL('/'),
-    trace: 'on-first-retry',
+    trace: 'retain-on-failure',
     locale: 'en-US'
   },
   projects: [

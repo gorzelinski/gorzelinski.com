@@ -55,6 +55,8 @@ test.describe('Accessibility tests', () => {
     }) => {
       await page.goto(a11yPage.getUrl(settingsPage))
 
+      await expect(page.getByRole('main')).toBeVisible()
+
       const accessibilityScanResults = await new AxeBuilder({ page }).analyze()
 
       expect(accessibilityScanResults.violations).toEqual([])
