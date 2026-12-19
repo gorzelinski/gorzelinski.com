@@ -74,7 +74,7 @@
     "eslint": "^9",
     "eslint-config-next": "15.5.31",
     "eslint-plugin-import": "^2.32.0",
-    "eslint-plugin-simple-import-sort": "^13.0.0",
+    "eslint-plugin-simple-import-sort": "^14.0.0",
     "husky": "^9.1.7",
     "jsdom": "^31.3.0",
     "lint-staged": "^16.4.0",
