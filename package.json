@@ -50,7 +50,7 @@
     "remark-gfm": "^4.0.1",
     "remark-math": "^6.0.0",
     "rss": "^1.2.2",
-    "schema-dts": "^1.1.5",
+    "schema-dts": "^2.1.0",
     "sharp": "^0.35.6"
   },
   "devDependencies": {
