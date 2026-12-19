@@ -1,24 +1,25 @@
 import react from '@vitejs/plugin-react'
 import path from 'path'
-import tsconfigPaths from 'vite-tsconfig-paths'
 import { defineConfig } from 'vitest/config'
 
 export default defineConfig({
-  plugins: [tsconfigPaths(), react()],
+  plugins: [react()],
   resolve: {
+    tsconfigPaths: true,
     alias: {
       'server-only': path.resolve(
-        __dirname,
+        import.meta.dirname,
         'scripts/__tests__/__mocks__/server-only.ts'
       )
     }
   },
   test: {
+    clearMocks: false,
     environment: 'jsdom',
     setupFiles: ['vitest.setup.ts'],
     deps: {
       optimizer: {
-        web: {
+        client: {
           include: ['server-only']
         }
       }

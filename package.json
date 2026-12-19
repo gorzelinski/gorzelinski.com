@@ -62,7 +62,7 @@
     "@playwright/test": "^1.66.1",
     "@shikijs/transformers": "^4.6.1",
     "@testing-library/dom": "^10.4.2",
-    "@testing-library/jest-dom": "^6.10.0",
+    "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.3",
     "@types/negotiator": "^0.6.5",
     "@types/node": "^24",
@@ -70,7 +70,7 @@
     "@types/react-dom": "19.3.0",
     "@types/rss": "^0.0.32",
     "@vitejs/plugin-react": "^5.2.0",
-    "@vitest/coverage-v8": "^4.1.12",
+    "@vitest/coverage-v8": "^5.1.2",
     "eslint": "^9",
     "eslint-config-next": "15.5.31",
     "eslint-plugin-import": "^2.32.0",
@@ -82,8 +82,8 @@
     "ts-node": "^10.9.2",
     "typescript": "^5",
     "typescript-eslint": "^8.76.0",
-    "vite-tsconfig-paths": "^5.1.4",
-    "vitest": "^4.1.12"
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
   },
   "overrides": {
     "@types/react": "19.3.4",
