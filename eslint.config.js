@@ -1,16 +1,11 @@
-const { FlatCompat } = require('@eslint/eslintrc')
-const js = require('@eslint/js')
-const importPlugin = require('eslint-plugin-import')
+const nextVitals = require('eslint-config-next/core-web-vitals')
+const prettier = require('eslint-config-prettier/flat')
 const simpleImportSortPlugin = require('eslint-plugin-simple-import-sort')
 const tseslint = require('typescript-eslint')
 
-const compat = new FlatCompat({
-  baseDirectory: __dirname,
-  recommendedConfig: js.configs.recommended
-})
-
 module.exports = [
-  ...compat.extends('next/core-web-vitals', 'prettier'),
+  ...nextVitals,
+  prettier,
   {
     ignores: [
       'coverage/**',
@@ -26,7 +21,6 @@ module.exports = [
     files: ['**/*.ts', '**/*.tsx', '**/*.mts'],
     plugins: {
       '@typescript-eslint': tseslint.plugin,
-      import: importPlugin,
       'simple-import-sort': simpleImportSortPlugin
     },
     languageOptions: {
@@ -77,6 +71,18 @@ module.exports = [
         }
       ],
       'import/no-default-export': 'error'
+    }
+  },
+  {
+    files: [
+      'design-system/components/typewriter/typewriter.tsx',
+      'hooks/use-document-dimensions.tsx',
+      'hooks/use-headings.tsx',
+      'hooks/use-reduced-motion.tsx'
+    ],
+    rules: {
+      // Preserve post-hydration initialization until these effects are refactored.
+      'react-hooks/set-state-in-effect': 'warn'
     }
   },
   {

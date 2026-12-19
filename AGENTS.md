@@ -19,7 +19,7 @@ Personal website, blog, and portfolio. Bilingual (English + Polish), MDX-driven 
 
 ### Stack
 
-TypeScript • Next.js 15 (App Router) • React 19 • Panda CSS • MDX (`next-mdx-remote`) • Vitest • Playwright • Vercel.
+TypeScript • Next.js 16 (App Router) • React 19 • Panda CSS • MDX (`next-mdx-remote`) • Vitest • Playwright • Vercel.
 
 Path alias: `@/*` → repo root (see `tsconfig.json`). Formatting: `.prettierrc.json` (single quotes, no semis, no trailing commas, 2-space). Lint: flat config in `eslint.config.js`.
 
@@ -55,8 +55,8 @@ Layering is one-directional: `sections → components → elements/icons`. Never
 ### Common scripts
 
 - `npm run dev` — local dev server
-- `npm run build` / `npm start` — production build / run
-- `npm run lint` — Next.js ESLint
+- `npm run build` / `npm start` — lint and build for production / run
+- `npm run lint` — ESLint
 - `npm test` / `npm run test:watch` / `npm run test:coverage` — Vitest
 - `npm run e2e` / `npm run e2e:ui` — Playwright (run `npx playwright install` once)
 
@@ -319,3 +319,21 @@ npm run e2e:ui           # Playwright UI mode
 - Use `baseURL` from the config — write relative paths like `await page.goto('/blog/')`.
 - For accessibility specs, run axe via `@axe-core/playwright` and assert zero violations.
 - Follow the project's [import-order rules](#import-order) (`import type` first, then values).
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->
