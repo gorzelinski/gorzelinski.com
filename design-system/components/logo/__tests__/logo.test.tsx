@@ -8,10 +8,10 @@ describe('Logo', () => {
     cleanup()
   })
 
-  it('renders correctly', () => {
+  it('includes the visible text and label in the accessible name', () => {
     render(<Logo ariaLabel="Matthew Gorzelinski" lang="pl" />)
 
-    const logo = screen.getByRole('link', { name: 'Matthew Gorzelinski' })
+    const logo = screen.getByRole('link', { name: 'MG - Matthew Gorzelinski' })
 
     expect(logo).toBeInTheDocument()
     expect(logo).toHaveAttribute('href', '/pl')
