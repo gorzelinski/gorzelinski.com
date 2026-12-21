@@ -23,13 +23,11 @@ export async function GET(request: Request) {
     })
 
     return new ImageResponse(
-      (
-        <MetaImage
-          title={title}
-          subtitle={subtitle}
-          backgroundURL={backgroundURL}
-        />
-      ),
+      <MetaImage
+        title={title}
+        subtitle={subtitle}
+        backgroundURL={backgroundURL}
+      />,
       {
         ...OPENGRAPH,
         fonts: [fontMedium, fontBold]

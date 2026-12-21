@@ -13,7 +13,7 @@ describe('Image', () => {
       <Image
         width={300}
         height={300}
-        quality={80}
+        quality={75}
         borderRadius="rounded"
         alt="Alt text"
         src="/public/images/image.png"
@@ -29,7 +29,7 @@ describe('Image', () => {
     expect(image).toHaveAttribute('alt', 'Alt text')
     expect(image).toHaveAttribute(
       'src',
-      '/_next/image?url=%2Fpublic%2Fimages%2Fimage.png&w=640&q=80'
+      '/_next/image?url=%2Fpublic%2Fimages%2Fimage.png&w=640&q=75'
     )
   })
 })

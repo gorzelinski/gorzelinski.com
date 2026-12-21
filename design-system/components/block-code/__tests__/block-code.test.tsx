@@ -1,9 +1,19 @@
 import { cleanup, render, screen } from '@testing-library/react'
-import { afterEach, describe, expect, it } from 'vitest'
+import { afterAll, afterEach, describe, expect, it, vi } from 'vitest'
 
 import { BlockCode } from '../block-code'
 
+vi.hoisted(async () => {
+  // Shiki's compressed WASM loader needs Blob.stream(), which JSDOM lacks.
+  const { Blob } = await import('node:buffer')
+  vi.stubGlobal('Blob', Blob)
+})
+
 describe('BlockCode', () => {
+  afterAll(() => {
+    vi.unstubAllGlobals()
+  })
+
   afterEach(() => {
     cleanup()
   })

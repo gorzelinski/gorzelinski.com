@@ -5,7 +5,7 @@ import type { WebSite, WithContext } from 'schema-dts'
 
 import type { Locale, PageProps } from '@/types'
 
-import { Analytics } from '@vercel/analytics/react'
+import { Analytics } from '@vercel/analytics/next'
 
 import { metadataBase, THEME } from '@/constants'
 import { Background, BottomBar, Footer, Main, TopBar } from '@/design-system'

@@ -4,7 +4,7 @@ import type { ThemeSwitchProps } from './theme-switch.types'
 import { useTheme } from '@/hooks'
 import { ButtonLabel, Fieldset, Legend, Radio, Span } from '../../elements'
 import { THEME_OPTIONS } from './theme-switch.constants'
-import { themeSegment, themeSwitch } from './theme-switch.styles'
+import { themeSegments, themeSwitch } from './theme-switch.styles'
 
 export const ThemeSwitch = ({ dictionary }: ThemeSwitchProps) => {
   const { theme, setTheme } = useTheme()
@@ -17,7 +17,7 @@ export const ThemeSwitch = ({ dictionary }: ThemeSwitchProps) => {
           key={value}
           variant="icon"
           title={dictionary[value]}
-          css={themeSegment.raw({ value })}
+          css={themeSegments[value]}
         >
           <Radio
             srOnly

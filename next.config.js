@@ -17,7 +17,7 @@ const nextConfig = {
   },
   outputFileTracingExcludes: {
     '/*': [
-      './public',
+      './public/**/*',
       './.git',
       './.next/cache/webpack',
       './node_modules/@swc/core-linux-x64-gnu',

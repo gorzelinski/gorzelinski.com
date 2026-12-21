@@ -17,7 +17,7 @@ export const themeSwitch = css.raw({
   ...sharedTransitionProperties
 })
 
-export const themeSegment = cva({
+const themeSegment = cva({
   variants: {
     value: {
       light: {
@@ -32,3 +32,9 @@ export const themeSegment = cva({
     }
   }
 })
+
+export const themeSegments = {
+  light: themeSegment.raw({ value: 'light' }),
+  dark: themeSegment.raw({ value: 'dark' }),
+  system: themeSegment.raw({ value: 'system' })
+}

@@ -1,4 +1,5 @@
 import { cva } from '@/styled-system/css'
+import { styled } from '@/styled-system/jsx'
 import { sharedTransitionProperties } from '../../utils'
 
 export const details = cva({
@@ -26,3 +27,5 @@ export const details = cva({
     }
   }
 })
+
+export const DetailsContainer = styled('details', details)

@@ -1,6 +1,7 @@
 import type { ReactElement } from 'react'
 import type { Pluggable } from 'unified'
 
+import type { LINKS } from '@/constants'
 import type { Locale, MDX, MDXTypes, Pages, Post, Project } from '@/types'
 
 import fs from 'fs/promises'
@@ -14,7 +15,6 @@ import rehypeUnwrapImages from 'rehype-unwrap-images'
 import remarkGfm from 'remark-gfm'
 import remarkMath from 'remark-math'
 
-import { LINKS } from '@/constants'
 import { compareDates, localizeFileName, localizeSlug } from '@/lib'
 import { getMDXComponents } from '@/mdx-components'
 import {
@@ -22,8 +22,6 @@ import {
   isFrontmatterMatchingQuery,
   scoreSharedFrontmatter
 } from './frontmatter'
-
-const root = process.cwd()
 
 class MDXNotFoundError extends Error {
   constructor(public filePath: string) {
@@ -39,8 +37,8 @@ async function readMDX<Type extends MDXTypes>(
 ) {
   const filePath = path.normalize(
     path.join(
-      root,
-      LINKS.content,
+      process.cwd(),
+      'content',
       page,
       `${slug}/`,
       localizeFileName('index', 'mdx', lang)
@@ -107,7 +105,7 @@ export const getCachedMDX = unstable_cache(
 export async function getMDXSlugs(
   page: Extract<Pages, (typeof LINKS)['blog' | 'portfolio']>
 ) {
-  const slugs = await fs.readdir(path.join(root, LINKS.content, page))
+  const slugs = await fs.readdir(path.join(process.cwd(), 'content', page))
 
   return slugs
 }

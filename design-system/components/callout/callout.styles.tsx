@@ -1,4 +1,5 @@
 import { cva } from '@/styled-system/css'
+import { styled } from '@/styled-system/jsx'
 import { sharedTransitionProperties } from '../../utils'
 
 export const callout = cva({
@@ -61,3 +62,5 @@ export const callout = cva({
     alignIcon: 'right'
   }
 })
+
+export const CalloutContainer = styled('div', callout)
