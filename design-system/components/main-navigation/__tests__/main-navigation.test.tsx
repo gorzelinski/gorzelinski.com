@@ -1,10 +1,14 @@
-import { render, screen } from '@testing-library/react'
-import { describe, expect, it, vi } from 'vitest'
+import { cleanup, render, screen } from '@testing-library/react'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import { MainNavigation } from '../main-navigation'
 
+const { usePathname } = vi.hoisted(() => ({
+  usePathname: vi.fn(() => '/')
+}))
+
 vi.mock('next/navigation', () => ({
-  usePathname: () => '/'
+  usePathname
 }))
 
 const links = {
@@ -15,6 +19,12 @@ const links = {
 }
 
 describe('MainNavigation', () => {
+  afterEach(() => {
+    cleanup()
+    usePathname.mockReset()
+    usePathname.mockReturnValue('/')
+  })
+
   it('renders all navigation links', () => {
     render(
       <MainNavigation ariaLabel="Main navigation" lang="en" links={links} />
@@ -32,4 +42,32 @@ describe('MainNavigation', () => {
     expect(blog).toHaveAttribute('href', '/blog')
     expect(contact).toHaveAttribute('href', '#contact')
   })
+
+  it.each([
+    { lang: 'en', path: '/en/about/', name: 'About', active: 'active' },
+    { lang: 'en', path: '/about/', name: 'About', active: 'active' },
+    { lang: 'en', path: '/en/blog/', name: 'Blog', active: 'active' },
+    {
+      lang: 'en',
+      path: '/en/blog/hello-world/',
+      name: 'Blog',
+      active: 'active-subtle'
+    },
+    {
+      lang: 'pl',
+      path: '/pl/blog/hello-world/',
+      name: 'Blog',
+      active: 'active-subtle'
+    }
+  ] as const)(
+    'marks $name $active for $path',
+    ({ lang, path, name, active }) => {
+      usePathname.mockReturnValue(path)
+      render(
+        <MainNavigation ariaLabel="Main navigation" lang={lang} links={links} />
+      )
+
+      expect(screen.getByRole('link', { name })).toHaveClass(active)
+    }
+  )
 })

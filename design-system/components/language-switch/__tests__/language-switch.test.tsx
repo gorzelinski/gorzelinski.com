@@ -1,17 +1,25 @@
 import { cleanup, render, screen } from '@testing-library/react'
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { i18n } from '@/i18n.config'
 import { LanguageSwitch } from '../language-switch'
 
+const { usePathname } = vi.hoisted(() => ({
+  usePathname: vi.fn()
+}))
+
 vi.mock('next/navigation', () => ({
-  usePathname: () => '/about'
+  usePathname
 }))
 
 describe('LanguageSwitch', () => {
+  beforeEach(() => {
+    usePathname.mockReturnValue('/about/')
+  })
+
   afterEach(() => {
     cleanup()
-    vi.clearAllMocks()
+    usePathname.mockReset()
   })
 
   it('renders the correct number of buttons', () => {
@@ -49,8 +57,8 @@ describe('LanguageSwitch', () => {
     const englishButton = screen.getByText('English')
     const polishButton = screen.getByText('Polski')
 
-    expect(englishButton).toHaveAttribute('href', '/about')
-    expect(polishButton).toHaveAttribute('href', '/pl/about')
+    expect(englishButton).toHaveAttribute('href', '/about/')
+    expect(polishButton).toHaveAttribute('href', '/pl/about/')
   })
 
   it('renders the correct hrefLang attribute', () => {
@@ -62,4 +70,24 @@ describe('LanguageSwitch', () => {
       expect(button).toHaveAttribute('hrefLang', i18n.locales[index])
     })
   })
+
+  it.each([
+    { lang: 'en', pathname: '/about/', active: 'English' },
+    { lang: 'en', pathname: '/en/about/', active: 'English' },
+    { lang: 'en', pathname: '/en/', active: 'English' },
+    { lang: 'pl', pathname: '/pl/about/', active: 'Polski' }
+  ] as const)(
+    'marks $active active for $pathname',
+    ({ lang, pathname, active }) => {
+      usePathname.mockReturnValue(pathname)
+      render(<LanguageSwitch lang={lang} />)
+
+      expect(screen.getByRole('link', { name: active })).toHaveClass('active')
+      expect(
+        screen.getByRole('link', {
+          name: active === 'English' ? 'Polski' : 'English'
+        })
+      ).not.toHaveClass('active')
+    }
+  )
 })
