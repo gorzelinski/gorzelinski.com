@@ -44,7 +44,11 @@ export function localizeSlug(
 }
 
 export function delocalizePath(path: string, locale: Locale): string {
-  return path.replace(`/${locale}/`, '/')
+  const prefix = `/${locale}`
+
+  if (path === prefix) return '/'
+  if (path.startsWith(`${prefix}/`)) return path.slice(prefix.length)
+  return path
 }
 
 export function localizeFileName(

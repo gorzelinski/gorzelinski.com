@@ -4,7 +4,7 @@ import type { MainNavigationProps } from './main-navigation.types'
 import { usePathname } from 'next/navigation'
 
 import { LINKS } from '@/constants'
-import { localizePath, selectActiveClass } from '@/lib'
+import { delocalizePath, localizePath, selectActiveClass } from '@/lib'
 import { ButtonLink, Nav } from '../../elements'
 
 export const MainNavigation = ({
@@ -14,7 +14,7 @@ export const MainNavigation = ({
   display,
   width
 }: MainNavigationProps) => {
-  const pathname = usePathname()
+  const pathname = delocalizePath(usePathname(), lang)
 
   return (
     <Nav aria-label={ariaLabel} display={display} width={width}>
@@ -23,11 +23,7 @@ export const MainNavigation = ({
         underline
         size="s"
         href={localizePath(LINKS.portfolio, lang)}
-        className={selectActiveClass(
-          pathname,
-          localizePath(LINKS.portfolio, lang),
-          true
-        )}
+        className={selectActiveClass(pathname, LINKS.portfolio, true)}
       >
         {links.portfolio}
       </ButtonLink>
@@ -36,7 +32,7 @@ export const MainNavigation = ({
         underline
         size="s"
         href={localizePath(LINKS.about, lang)}
-        className={selectActiveClass(pathname, localizePath(LINKS.about, lang))}
+        className={selectActiveClass(pathname, LINKS.about)}
       >
         {links.about}
       </ButtonLink>
@@ -45,11 +41,7 @@ export const MainNavigation = ({
         underline
         size="s"
         href={localizePath(LINKS.blog, lang)}
-        className={selectActiveClass(
-          pathname,
-          localizePath(LINKS.blog, lang),
-          true
-        )}
+        className={selectActiveClass(pathname, LINKS.blog, true)}
       >
         {links.blog}
       </ButtonLink>

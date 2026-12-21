@@ -20,6 +20,89 @@ type I18nPageConfig = {
 }
 
 test.describe('I18n tests', () => {
+  test.describe('server-rendered language switch', () => {
+    test.use({ javaScriptEnabled: false })
+
+    for (const [path, active, inactive] of [
+      ['/', 'English', 'Polski'],
+      ['/about/', 'English', 'Polski'],
+      ['/blog/hello-world/', 'English', 'Polski'],
+      ['/pl/about/', 'Polski', 'English']
+    ]) {
+      test(`marks the current language on ${path}`, async ({ page }) => {
+        await page.goto(path)
+
+        await expect(page.getByRole('link', { name: active })).toHaveClass(
+          /(?:^|\s)active(?:\s|$)/
+        )
+        await expect(
+          page.getByRole('link', { name: inactive })
+        ).not.toHaveClass(/(?:^|\s)active(?:\s|$)/)
+      })
+    }
+
+    for (const [path, name, className] of [
+      ['/about/', 'About', 'active'],
+      ['/blog/', 'Blog', 'active'],
+      ['/blog/hello-world/', 'Blog', 'active-subtle']
+    ]) {
+      test(`marks the navigation link on ${path}`, async ({ page }) => {
+        await page.goto(path)
+
+        const navigation = page
+          .getByRole('navigation', { name: 'Main navigation' })
+          .first()
+        await expect(navigation.getByRole('link', { name })).toHaveClass(
+          new RegExp(`(?:^|\\s)${className}(?:\\s|$)`)
+        )
+      })
+    }
+  })
+
+  test('updates the active language when switching languages', async ({
+    page,
+    settingsPage
+  }) => {
+    const english = page.getByRole('link', { name: 'English' })
+    const polish = page.getByRole('link', { name: 'Polski' })
+    const activeClass = /(?:^|\s)active(?:\s|$)/
+
+    await page.goto('/about/')
+    await expect(english).toHaveClass(activeClass)
+    await expect(polish).not.toHaveClass(activeClass)
+
+    await settingsPage.switchLanguage('pl')
+    await expect(polish).toHaveClass(activeClass)
+    await expect(english).not.toHaveClass(activeClass)
+
+    await settingsPage.switchLanguage('en')
+    await expect(english).toHaveClass(activeClass)
+    await expect(polish).not.toHaveClass(activeClass)
+  })
+
+  test('updates exact and subtle navigation states after hydration', async ({
+    page
+  }) => {
+    await page.goto('/blog/hello-world/')
+
+    const navigation = page
+      .getByRole('navigation', { name: 'Main navigation' })
+      .filter({ visible: true })
+    const blog = navigation.getByRole('link', { name: 'Blog' })
+    const about = navigation.getByRole('link', { name: 'About' })
+    const activeClass = /(?:^|\s)active(?:\s|$)/
+    const subtleClass = /(?:^|\s)active-subtle(?:\s|$)/
+
+    await expect(blog).toHaveClass(subtleClass)
+    await expect(blog).not.toHaveClass(activeClass)
+    await blog.click()
+    await expect(blog).toHaveClass(activeClass)
+    await expect(blog).not.toHaveClass(subtleClass)
+    await about.click()
+    await expect(about).toHaveClass(activeClass)
+    await expect(blog).not.toHaveClass(activeClass)
+  })
+
   const initialLanguages: InitialLanguageConfig[] = [
     {
       name: 'English',

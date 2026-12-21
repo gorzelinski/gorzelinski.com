@@ -8,8 +8,7 @@ import {
   delocalizePath,
   getLocaleDisplayName,
   isDefaultLocale,
-  localizePath,
-  selectActiveClass
+  localizePath
 } from '@/lib'
 import { Wrap } from '@/styled-system/jsx'
 import { ButtonAnchor } from '../../elements'
@@ -36,7 +35,7 @@ export const LanguageSwitch = ({ lang }: { lang: Locale }) => {
             lang={locale}
             href={href}
             hrefLang={locale}
-            className={selectActiveClass(pathname, href)}
+            className={locale === lang ? 'active' : ''}
           >
             {getLocaleDisplayName(locale)}
           </ButtonAnchor>

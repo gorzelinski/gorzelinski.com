@@ -99,6 +99,13 @@ describe('i18n', () => {
   describe('delocalizePath()', () => {
     it('removes locale prefix from path', () => {
       expect(delocalizePath('/pl/', 'pl')).toBe('/')
+      expect(delocalizePath('/pl', 'pl')).toBe('/')
+      expect(delocalizePath('/en/about/', 'en')).toBe('/about/')
+    })
+
+    it('does not remove locale-like segments elsewhere in the path', () => {
+      expect(delocalizePath('/blog/en/post/', 'en')).toBe('/blog/en/post/')
+      expect(delocalizePath('/english/', 'en')).toBe('/english/')
     })
   })
 
