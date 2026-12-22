@@ -1,4 +1,5 @@
-import { act, renderHook } from '@testing-library/react'
+import { act, cleanup, render, renderHook } from '@testing-library/react'
+import { renderToString } from 'react-dom/server'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import { useHeadings } from '../use-headings'
@@ -50,6 +51,7 @@ const createTestSetup = () => {
 
 describe('useHeadings', () => {
   afterEach(() => {
+    cleanup()
     document.body.innerHTML = ''
     vi.unstubAllGlobals()
     vi.restoreAllMocks()
@@ -379,6 +381,68 @@ describe('useHeadings', () => {
   })
 
   describe('lifecycle', () => {
+    it('hydrates an empty server snapshot with the article headings', () => {
+      const { article, observeMock } = createTestSetup()
+      article.appendChild(createHeading('h2', 'foo'))
+
+      const Probe = () => {
+        const { tocTree, activeID } = useHeadings()
+        return <span>{`${tocTree.length}:${activeID ?? 'none'}`}</span>
+      }
+      const container = document.createElement('div')
+      container.innerHTML = renderToString(<Probe />)
+      document.body.appendChild(container)
+
+      expect(container).toHaveTextContent('0:none')
+      expect(observeMock).not.toHaveBeenCalled()
+
+      const onRecoverableError = vi.fn()
+      render(<Probe />, { container, hydrate: true, onRecoverableError })
+
+      expect(container).toHaveTextContent('1:foo')
+      expect(onRecoverableError).not.toHaveBeenCalled()
+    })
+
+    it('reads the new article headings after remounting', () => {
+      const { article } = createTestSetup()
+      article.appendChild(createHeading('h2', 'first'))
+
+      const first = renderHook(() => useHeadings())
+      expect(first.result.current.activeID).toBe('first')
+      first.unmount()
+
+      article.replaceChildren(createHeading('h2', 'second'))
+      const second = renderHook(() => useHeadings())
+
+      expect(second.result.current.activeID).toBe('second')
+      expect(second.result.current.tocTree[0].heading.id).toBe('second')
+    })
+
+    it('preserves the snapshot when an intersection does not change the active heading', () => {
+      const { article, observerMock } = createTestSetup()
+      const heading = createHeading('h2', 'foo')
+      article.appendChild(heading)
+
+      const { result } = renderHook(() => useHeadings())
+      const initialSnapshot = result.current
+
+      act(() => {
+        observerMock.mock.instances[0].trigger([
+          {
+            target: heading,
+            isIntersecting: true,
+            intersectionRatio: 1,
+            boundingClientRect: {} as DOMRectReadOnly,
+            rootBounds: {} as DOMRectReadOnly,
+            intersectionRect: {} as DOMRectReadOnly,
+            time: 0
+          }
+        ])
+      })
+
+      expect(result.current).toBe(initialSnapshot)
+    })
+
     it('observes and unobserves headings on mount and unmount', () => {
       const { article, observeMock, unobserveMock } = createTestSetup()
 
