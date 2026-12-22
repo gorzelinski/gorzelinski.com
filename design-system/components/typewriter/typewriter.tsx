@@ -30,13 +30,12 @@ export const Typewriter = ({
           typedString.length + 1
         )
 
-        if (nextTypedString === typedString) {
-          setPhase('pausing')
-          break
-        }
-
         const timeout = setTimeout(() => {
           setTypedString(nextTypedString)
+
+          if (nextTypedString === words[selectedIndex]) {
+            setPhase('pausing')
+          }
         }, typingInterval)
 
         return () => clearTimeout(timeout)
@@ -48,15 +47,14 @@ export const Typewriter = ({
           typedString.length - 1
         )
 
-        if (!typedString) {
-          const nextIndex = selectedIndex + 1
-          setSelectedIndex(words[nextIndex] ? nextIndex : 0)
-          setPhase('typing')
-          break
-        }
-
         const timeout = setTimeout(() => {
           setTypedString(nextRemainingWord)
+
+          if (!nextRemainingWord) {
+            const nextIndex = selectedIndex + 1
+            setSelectedIndex(words[nextIndex] ? nextIndex : 0)
+            setPhase('typing')
+          }
         }, deletingInterval)
 
         return () => clearTimeout(timeout)

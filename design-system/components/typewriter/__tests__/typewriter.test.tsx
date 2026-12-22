@@ -104,4 +104,64 @@ describe('Typewriter', () => {
 
     expect(screen.getByText('Hello')).toBeInTheDocument()
   })
+
+  it('preserves the intervals between phases and stops on the last word', () => {
+    useReducedMotionMock.mockReturnValue(false)
+
+    const { container } = render(
+      <Typewriter
+        words={['A', 'B']}
+        typingInterval={100}
+        pausingInterval={500}
+        deletingInterval={50}
+      />
+    )
+    const text = container.querySelector('span')
+
+    act(() => vi.advanceTimersByTime(99))
+    expect(text).toBeEmptyDOMElement()
+
+    act(() => vi.advanceTimersByTime(1))
+    expect(text).toHaveTextContent('A')
+
+    act(() => vi.advanceTimersByTime(500))
+    expect(text).toHaveTextContent('A')
+
+    act(() => vi.advanceTimersByTime(49))
+    expect(text).toHaveTextContent('A')
+
+    act(() => vi.advanceTimersByTime(1))
+    expect(text).toBeEmptyDOMElement()
+
+    act(() => vi.advanceTimersByTime(99))
+    expect(text).toBeEmptyDOMElement()
+
+    act(() => vi.advanceTimersByTime(1))
+    expect(text).toHaveTextContent('B')
+    expect(vi.getTimerCount()).toBe(0)
+  })
+
+  it('cancels pending typing when reduced motion is enabled', () => {
+    useReducedMotionMock.mockReturnValue(false)
+
+    const words = ['Hello', 'World']
+    const { rerender } = render(<Typewriter words={words} />)
+
+    act(() => vi.advanceTimersByTime(100))
+    expect(screen.getByText('H')).toBeInTheDocument()
+
+    useReducedMotionMock.mockReturnValue(true)
+    rerender(<Typewriter words={words} />)
+
+    expect(screen.getByText('World')).toBeInTheDocument()
+    expect(vi.getTimerCount()).toBe(0)
+
+    useReducedMotionMock.mockReturnValue(false)
+    rerender(<Typewriter words={words} />)
+
+    expect(screen.getByText('H')).toBeInTheDocument()
+
+    act(() => vi.advanceTimersByTime(100))
+    expect(screen.getByText('He')).toBeInTheDocument()
+  })
 })
