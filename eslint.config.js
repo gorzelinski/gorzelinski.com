@@ -74,11 +74,7 @@ module.exports = [
     }
   },
   {
-    files: [
-      'hooks/use-document-dimensions.tsx',
-      'hooks/use-headings.tsx',
-      'hooks/use-reduced-motion.tsx'
-    ],
+    files: ['hooks/use-headings.tsx', 'hooks/use-reduced-motion.tsx'],
     rules: {
       // Preserve post-hydration initialization until these hooks are refactored.
       'react-hooks/set-state-in-effect': 'warn'
