@@ -20,7 +20,7 @@ function getLocale(request: NextRequest, i18nConfig: I18nConfig): string {
   return match(languages, locales, defaultLocale)
 }
 
-export function middleware(request: NextRequest) {
+export function proxy(request: NextRequest) {
   let response
   let nextLocale
   const { locales, defaultLocale } = i18n

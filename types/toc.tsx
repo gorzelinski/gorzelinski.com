@@ -1,4 +1,5 @@
 export type TocHeadingNode = {
-  heading: Element
+  id: string
+  text: string
   children: TocHeadingNode[]
 }

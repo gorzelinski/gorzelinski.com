@@ -8,11 +8,7 @@ export const TocList = ({ nodes, activeID }: TocListProps) => {
   return (
     <ol className={tocList()}>
       {nodes.map((node) => (
-        <TocElement
-          key={node.heading.id}
-          heading={node.heading}
-          activeID={activeID}
-        >
+        <TocElement key={node.id} heading={node} activeID={activeID}>
           {node.children.length > 0 ? (
             <TocList nodes={node.children} activeID={activeID} />
           ) : null}

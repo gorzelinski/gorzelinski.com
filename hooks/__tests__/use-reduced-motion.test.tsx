@@ -1,116 +1,119 @@
-import { act, renderHook } from '@testing-library/react'
+import { act, cleanup, render, renderHook } from '@testing-library/react'
+import { renderToString } from 'react-dom/server'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { useReducedMotion } from '../use-reduced-motion'
 
-const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)'
+const reducedMotionQuery = '(prefers-reduced-motion: reduce)'
 
-const createMatchMediaMock = (
-  listeners: Record<string, Function[]>,
-  removeEventListenerMock = vi.fn()
-) => {
-  return vi.fn().mockImplementation((query: string) => ({
-    matches: false,
-    media: query,
-    addEventListener: (event: string, cb: Function) => {
-      listeners[event].push(cb)
-    },
-    removeEventListener: removeEventListenerMock
-  }))
-}
-
-const triggerMotionChange = (
-  listeners: Record<string, Function[]>,
-  matches: boolean
-) => {
-  act(() => {
-    listeners.change.forEach((cb) => cb({ matches }))
-  })
+class MockMediaQueryList extends EventTarget {
+  constructor(
+    public media: string,
+    public matches: boolean
+  ) {
+    super()
+  }
 }
 
 describe('useReducedMotion', () => {
+  let matches: boolean
+  let mediaQueries: MockMediaQueryList[]
   let matchMediaMock: ReturnType<typeof vi.fn>
-  let listeners: Record<string, Function[]>
+
+  function changePreference(nextMatches: boolean) {
+    matches = nextMatches
+    act(() => {
+      for (const mediaQuery of [...mediaQueries]) {
+        mediaQuery.matches = nextMatches
+        mediaQuery.dispatchEvent(new Event('change'))
+      }
+    })
+  }
 
   beforeEach(() => {
-    listeners = { change: [] }
-
-    matchMediaMock = createMatchMediaMock(listeners)
+    matches = false
+    mediaQueries = []
+    matchMediaMock = vi.fn((query: string) => {
+      const mediaQuery = new MockMediaQueryList(query, matches)
+      mediaQueries.push(mediaQuery)
+      return mediaQuery
+    })
     vi.stubGlobal('matchMedia', matchMediaMock)
-    vi.clearAllMocks()
   })
 
   afterEach(() => {
+    cleanup()
     vi.unstubAllGlobals()
+    vi.restoreAllMocks()
   })
 
-  it('returns false by default', () => {
-    const { result } = renderHook(() => useReducedMotion())
-
-    expect(result.current).toBe(false)
-  })
-
-  it('returns true if prefers-reduced-motion is set', () => {
-    matchMediaMock.mockReturnValueOnce({
-      matches: true,
-      media: REDUCED_MOTION_QUERY,
-      addEventListener: (event: string, cb: Function) => {
-        listeners[event].push(cb)
-      },
-      removeEventListener: (event: string, cb: Function) => {
-        listeners[event] = listeners[event].filter((fn: Function) => fn !== cb)
-      }
-    })
-
+  it('reads the current preference', () => {
+    matches = true
     const { result } = renderHook(() => useReducedMotion())
 
     expect(result.current).toBe(true)
+    expect(matchMediaMock).toHaveBeenCalledWith(reducedMotionQuery)
   })
 
-  it('updates value when media query changes', () => {
-    let matches = false
-
-    matchMediaMock.mockReturnValue({
-      get matches() {
-        return matches
-      },
-      media: REDUCED_MOTION_QUERY,
-      addEventListener: (event: string, cb: Function) => {
-        listeners[event].push(cb)
-      },
-      removeEventListener: (event: string, cb: Function) => {
-        listeners[event] = listeners[event].filter((fn: Function) => fn !== cb)
-      }
-    })
-
+  it('returns false when reduced motion is not preferred', () => {
     const { result } = renderHook(() => useReducedMotion())
 
     expect(result.current).toBe(false)
-
-    triggerMotionChange(listeners, true)
-
-    expect(result.current).toBe(true)
-
-    triggerMotionChange(listeners, false)
-
-    expect(result.current).toBe(false)
   })
 
-  it('removes event listener on unmount', () => {
-    const removeEventListenerMock = vi.fn()
-    const customMatchMediaMock = createMatchMediaMock(
-      listeners,
-      removeEventListenerMock
+  it('uses the server snapshot during hydration before reading the preference', () => {
+    matches = true
+    const Probe = () => <span>{String(useReducedMotion())}</span>
+    const container = document.createElement('div')
+    container.innerHTML = renderToString(<Probe />)
+    document.body.appendChild(container)
+
+    expect(container).toHaveTextContent('false')
+    expect(matchMediaMock).not.toHaveBeenCalled()
+
+    const onRecoverableError = vi.fn()
+    render(<Probe />, { container, hydrate: true, onRecoverableError })
+
+    expect(container).toHaveTextContent('true')
+    expect(onRecoverableError).not.toHaveBeenCalled()
+  })
+
+  it('updates all subscribers when the preference changes in either direction', () => {
+    const first = renderHook(() => useReducedMotion())
+    const second = renderHook(() => useReducedMotion())
+
+    changePreference(true)
+    expect(first.result.current).toBe(true)
+    expect(second.result.current).toBe(true)
+
+    first.unmount()
+    changePreference(false)
+    expect(second.result.current).toBe(false)
+  })
+
+  it('removes the subscribed listener on unmount', () => {
+    const addEventListenerSpy = vi.spyOn(
+      MockMediaQueryList.prototype,
+      'addEventListener'
     )
-
-    vi.stubGlobal('matchMedia', customMatchMediaMock)
-
+    const removeEventListenerSpy = vi.spyOn(
+      MockMediaQueryList.prototype,
+      'removeEventListener'
+    )
     const { unmount } = renderHook(() => useReducedMotion())
+    const subscription = addEventListenerSpy.mock.instances[0]
+    const listener = addEventListenerSpy.mock.calls[0][1]
 
-    expect(removeEventListenerMock).not.toHaveBeenCalled()
+    if (!(subscription instanceof MockMediaQueryList)) {
+      throw new Error('Expected a media query subscription')
+    }
+
+    expect(addEventListenerSpy).toHaveBeenCalledWith('change', listener)
+    expect(subscription.media).toBe(reducedMotionQuery)
 
     unmount()
 
-    expect(removeEventListenerMock).toHaveBeenCalled()
+    expect(removeEventListenerSpy).toHaveBeenCalledWith('change', listener)
+    expect(removeEventListenerSpy.mock.instances[0]).toBe(subscription)
   })
 })

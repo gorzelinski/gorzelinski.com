@@ -75,18 +75,6 @@ module.exports = [
   },
   {
     files: [
-      'design-system/components/typewriter/typewriter.tsx',
-      'hooks/use-document-dimensions.tsx',
-      'hooks/use-headings.tsx',
-      'hooks/use-reduced-motion.tsx'
-    ],
-    rules: {
-      // Preserve post-hydration initialization until these effects are refactored.
-      'react-hooks/set-state-in-effect': 'warn'
-    }
-  },
-  {
-    files: [
       'e2e/**/*.ts',
       '**/*.test.ts',
       '**/*.test.tsx',

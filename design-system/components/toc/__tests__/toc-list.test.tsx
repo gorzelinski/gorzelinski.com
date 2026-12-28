@@ -2,7 +2,10 @@ import { cleanup, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it } from 'vitest'
 
 import { TocList } from '../toc-list'
-import { createHeading } from './toc-element.test'
+
+const h2 = { id: 'heading-1', text: 'Heading 1' }
+const h3 = { id: 'heading-2', text: 'Heading 2' }
+const h4 = { id: 'heading-3', text: 'Heading 3' }
 
 describe('TocList', () => {
   afterEach(() => {
@@ -10,15 +13,12 @@ describe('TocList', () => {
   })
 
   it('renders a flat list of links', () => {
-    const h2 = createHeading('h2', 'heading-1', 'Heading 1')
-    const h2b = createHeading('h2', 'heading-2', 'Heading 2')
-
     render(
       <TocList
         activeID={null}
         nodes={[
-          { heading: h2, children: [] },
-          { heading: h2b, children: [] }
+          { ...h2, children: [] },
+          { ...h3, children: [] }
         ]}
       />
     )
@@ -34,20 +34,16 @@ describe('TocList', () => {
   })
 
   it('renders nested lists under the correct parent', () => {
-    const h2 = createHeading('h2', 'heading-1', 'Heading 1')
-    const h3 = createHeading('h3', 'heading-2', 'Heading 2')
-    const h4 = createHeading('h4', 'heading-3', 'Heading 3')
-
     render(
       <TocList
         activeID={null}
         nodes={[
           {
-            heading: h2,
+            ...h2,
             children: [
               {
-                heading: h3,
-                children: [{ heading: h4, children: [] }]
+                ...h3,
+                children: [{ ...h4, children: [] }]
               }
             ]
           }
@@ -65,16 +61,13 @@ describe('TocList', () => {
   })
 
   it('marks the active heading link', () => {
-    const h2 = createHeading('h2', 'heading-1', 'Heading 1')
-    const h3 = createHeading('h3', 'heading-2', 'Heading 2')
-
     render(
       <TocList
         activeID="heading-2"
         nodes={[
           {
-            heading: h2,
-            children: [{ heading: h3, children: [] }]
+            ...h2,
+            children: [{ ...h3, children: [] }]
           }
         ]}
       />

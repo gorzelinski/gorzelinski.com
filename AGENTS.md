@@ -44,7 +44,7 @@ Path alias: `@/*` → repo root (see `tsconfig.json`). Formatting: `.prettierrc.
 - `e2e/` — Playwright tests. `__tests__/` folders colocated with code hold Vitest tests.
 - `public/`, `assets/` — static assets / fonts.
 - `mdx-components.tsx` — maps markdown + custom MDX components to React.
-- `middleware.ts`, `i18n.config.ts` — locale routing.
+- `proxy.ts`, `i18n.config.ts` — locale routing.
 - `panda.config.ts`, `postcss.config.cjs` — Panda CSS.
 - `styled-system/` — Panda's generated output (do not edit).
 
@@ -184,7 +184,7 @@ import { type Metadata, cookies } from 'next/headers'
 
 ## React + Next.js (App Router)
 
-Applies to code under `app/**`, `design-system/**/*.tsx`, `hooks/**/*.tsx`, `middleware.ts`, and `mdx-components.tsx`.
+Applies to code under `app/**`, `design-system/**/*.tsx`, `hooks/**/*.tsx`, `proxy.ts`, and `mdx-components.tsx`.
 
 ### Component architecture
 

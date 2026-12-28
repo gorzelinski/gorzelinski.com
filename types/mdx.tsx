@@ -1,6 +1,8 @@
 import type { ReactElement } from 'react'
 import type { ReadTimeResults } from 'reading-time'
 
+import type { TocHeadingNode } from './toc'
+
 export type Frontmatter = {
   slug: string
   title: string
@@ -36,6 +38,7 @@ export type Project = Frontmatter & {
 export type MDX = {
   frontmatter: Post | Project | Page
   content: ReactElement
+  toc: TocHeadingNode[]
 }
 
 export type MDXTypes = Post['type'] | Project['type'] | Page['type']
