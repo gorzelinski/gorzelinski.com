@@ -2,7 +2,7 @@
 title: Accessible Animations in React
 description: "Or how not to spin your users round (like a record). Some animations can make users sick. We'll take care of them and make nonessential animations optional."
 date: 2022-09-01T15:00:00+02:00
-updated: 2022-09-01T15:00:00+02:00
+updated: 2026-12-28T10:13:31+01:00
 image:
   alt: 'Half of a record on white background'
   caption: 'Photo by Miguel Á. Padriñán on Pexels'
@@ -161,6 +161,47 @@ export default Landing
 ```
 
 The usage is straightforward. I import the custom hook and use it to return reduced motion preference. Then I use the ternary operator. If the reduced motion option is on, a static string is rendered. Otherwise, the typewriter effect is played.
+
+### Update: React 18
+
+The original implementation of the reduced motion hook uses `useState` and `useEffect`. While refactoring this website, I replaced it with [`useSyncExternalStore`](https://react.dev/reference/react/useSyncExternalStore). It's a built-in React hook available since React 18. Generally, the hook is used to synchronize data between React and some external store. The browser manages the motion preference outside React, so reading and subscribing to that external value is a good fit for this hook.
+
+```jsx
+import { useSyncExternalStore } from 'react'
+
+const reducedMotionQuery = '(prefers-reduced-motion: reduce)'
+
+function subscribe(onChange) {
+  const mediaQueryList = window.matchMedia(reducedMotionQuery)
+  mediaQueryList.addEventListener('change', onChange)
+
+  return () => {
+    mediaQueryList.removeEventListener('change', onChange)
+  }
+}
+
+function getSnapshot() {
+  return window.matchMedia(reducedMotionQuery).matches
+}
+
+function getServerSnapshot() {
+  return false
+}
+
+export function useReducedMotion() {
+  return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot)
+}
+```
+
+The three functions have different responsibilities:
+
+- `subscribe` registers a media query change listener and returns a cleanup function. When the preference changes, the listener notifies React to check the snapshot again.
+- `getSnapshot` reads the current preference. It isn't a one-time check: React can call it during rendering and after change notifications. Its boolean result stays the same while the preference is unchanged.
+- `getServerSnapshot` returns `false` during server rendering and initial client hydration, keeping those renders consistent without accessing `window`. After hydration, React reads the actual browser preference.
+
+The server doesn't know the user's preference, so `false` is a rendering fallback, not a detected setting. Returning `true` instead would make the initial render use reduced motion, but the server and hydration snapshots must agree. Neither choice replaces the CSS media query for disabling CSS animations before JavaScript runs.
+
+This version avoids synchronously copying the initial browser preference into state inside an effect, which can trigger a cascading render. React handles the subscription and snapshot checks. I also renamed the hook to `useReducedMotion` — short and sweet. It still returns a boolean that components can use to choose between animated and static content. `useReducedMotion` that returns `true` naturally reads as "the user prefers reduced motion.”
 
 ## Disable all animations
 

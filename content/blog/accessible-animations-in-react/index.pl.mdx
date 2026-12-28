@@ -2,7 +2,7 @@
 title: Dostępne animacje w React
 description: 'Czyli jak nie kręcić swoimi użytkownikami (jak winylem). Niektóre animacje mogą powodować problemy u użytkowników. Zadbamy o nich i sprawimy, że nieistotne animacje będą opcjonalne.'
 date: 2022-09-01T15:00:00+02:00
-updated: 2022-09-01T15:00:00+02:00
+updated: 2026-12-28T10:13:31+01:00
 image:
   alt: 'Połowa płyty winylowej na białym tle'
   caption: 'Zdjęcie autorstwa Miguel Á. Padriñán na Pexels'
@@ -163,6 +163,47 @@ export default Landing
 ```
 
 Wykorzystanie go nie jest skomplikowane. Importuje niestandardowy hak i używam go, aby zwrócić preferencje dotyczące animacji. Następnie wykorzystuję operator trójskładnikowy. Jeżeli opcja redukcji ruchu jest włączona, statyczny wyraz jest renderowany. W przeciwnym wypadku efekt maszyny do pisania jest odtworzony.
+
+### Aktualizacja: React 18
+
+Oryginalna implementacja haka ograniczającego ruch wykorzystuje `useState` i `useEffect`. Podczas refaktoryzacji tej strony zastąpiłem ją hakiem [`useSyncExternalStore`](https://react.dev/reference/react/useSyncExternalStore). Jest on wbudowany w Reacta od wersji 18. Ogólnie rzecz biorąc, hak służy do synchronizacji danych między Reactem a zewnętrznym źródłem danych. Przeglądarka zarządza preferencją ruchu poza Reactem, więc odczytywanie i subskrybowanie tej zewnętrznej wartości dobrze pasuje do tego haka.
+
+```jsx
+import { useSyncExternalStore } from 'react'
+
+const reducedMotionQuery = '(prefers-reduced-motion: reduce)'
+
+function subscribe(onChange) {
+  const mediaQueryList = window.matchMedia(reducedMotionQuery)
+  mediaQueryList.addEventListener('change', onChange)
+
+  return () => {
+    mediaQueryList.removeEventListener('change', onChange)
+  }
+}
+
+function getSnapshot() {
+  return window.matchMedia(reducedMotionQuery).matches
+}
+
+function getServerSnapshot() {
+  return false
+}
+
+export function useReducedMotion() {
+  return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot)
+}
+```
+
+Te trzy funkcje mają różne zadania:
+
+- `subscribe` rejestruje funkcję nasłuchującą zmian media query i zwraca funkcję sprzątającą. Gdy preferencja się zmieni, nasłuch powiadamia Reacta, aby ponownie sprawdził jej wartość.
+- `getSnapshot` odczytuje aktualną preferencję. To nie jest jednorazowe sprawdzenie: React może wywoływać tę funkcję podczas renderowania i po powiadomieniach o zmianach. Zwracana wartość logiczna pozostaje taka sama, dopóki preferencja się nie zmieni.
+- `getServerSnapshot` zwraca `false` podczas renderowania na serwerze i początkowej hydratacji po stronie klienta. Zapewnia zgodność tych renderów bez odwoływania się do `window`. Po hydratacji React odczytuje rzeczywistą preferencję przeglądarki.
+
+Serwer nie zna preferencji użytkownika, więc `false` to wartość zastępcza na potrzeby renderowania, a nie wykryte ustawienie. Zwrócenie `true` sprawiłoby, że początkowy render korzystałby z ograniczonego ruchu, ale wartości na serwerze i podczas hydratacji muszą być zgodne. Żaden z tych wyborów nie zastępuje media query w CSS, które wyłącza animacje CSS przed uruchomieniem JavaScriptu.
+
+Ta wersja unika synchronicznego kopiowania początkowej preferencji przeglądarki do stanu wewnątrz efektu, co może wywołać kaskadowe renderowanie. React obsługuje subskrypcję i sprawdzanie aktualnej wartości. Zmieniłem też nazwę haka na `useReducedMotion` — krótko i zwięźle. Nadal zwraca wartość logiczną, na podstawie której komponenty wybierają między animowaną a statyczną zawartością. `useReducedMotion` zwracające `true` można naturalnie odczytać jako „użytkownik preferuje ograniczenie ruchu”.
 
 ## Wyłączenie wszystkich animacji
 
