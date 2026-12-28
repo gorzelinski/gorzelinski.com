@@ -25,4 +25,23 @@ test.describe('Reduce motion tests', () => {
       dictionary.page.home.landing.typewriter.create
     )
   })
+
+  test('updates the typewriter when the motion preference changes', async ({
+    page,
+    settingsPage
+  }) => {
+    const dictionary = await settingsPage.getDictionary('en')
+    const heading = page.getByRole('heading', { level: 1 })
+    const finalText = dictionary.page.home.landing.typewriter.create
+
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.goto(settingsPage.link.home)
+    await expect(heading).toHaveText(finalText)
+
+    await page.emulateMedia({ reducedMotion: 'no-preference' })
+    await expect(heading).not.toHaveText(finalText)
+
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await expect(heading).toHaveText(finalText)
+  })
 })

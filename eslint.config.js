@@ -74,13 +74,6 @@ module.exports = [
     }
   },
   {
-    files: ['hooks/use-reduced-motion.tsx'],
-    rules: {
-      // Preserve post-hydration initialization until these hooks are refactored.
-      'react-hooks/set-state-in-effect': 'warn'
-    }
-  },
-  {
     files: [
       'e2e/**/*.ts',
       '**/*.test.ts',
