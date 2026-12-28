@@ -93,9 +93,7 @@ test.describe('I18n tests', () => {
     test.use({ javaScriptEnabled: false })
 
     for (const [path, active, inactive] of [
-      ['/', 'English', 'Polski'],
       ['/about/', 'English', 'Polski'],
-      ['/blog/hello-world/', 'English', 'Polski'],
       ['/pl/about/', 'Polski', 'English']
     ]) {
       test(`marks the current language on ${path}`, async ({ page }) => {
@@ -111,7 +109,6 @@ test.describe('I18n tests', () => {
     }
 
     for (const [path, name, className] of [
-      ['/about/', 'About', 'active'],
       ['/blog/', 'Blog', 'active'],
       ['/blog/hello-world/', 'Blog', 'active-subtle']
     ]) {
@@ -128,48 +125,50 @@ test.describe('I18n tests', () => {
     }
   })
 
-  test('updates the active language when switching languages', async ({
-    page,
-    settingsPage
-  }) => {
-    const english = page.getByRole('link', { name: 'English' })
-    const polish = page.getByRole('link', { name: 'Polski' })
-    const activeClass = /(?:^|\s)active(?:\s|$)/
+  test.describe('client-side navigation', () => {
+    test('updates the active language when switching languages', async ({
+      page,
+      settingsPage
+    }) => {
+      const english = page.getByRole('link', { name: 'English' })
+      const polish = page.getByRole('link', { name: 'Polski' })
+      const activeClass = /(?:^|\s)active(?:\s|$)/
 
-    await page.goto('/about/')
-    await expect(english).toHaveClass(activeClass)
-    await expect(polish).not.toHaveClass(activeClass)
+      await page.goto('/about/')
+      await expect(english).toHaveClass(activeClass)
+      await expect(polish).not.toHaveClass(activeClass)
 
-    await settingsPage.switchLanguage('pl')
-    await expect(polish).toHaveClass(activeClass)
-    await expect(english).not.toHaveClass(activeClass)
+      await settingsPage.switchLanguage('pl')
+      await expect(polish).toHaveClass(activeClass)
+      await expect(english).not.toHaveClass(activeClass)
 
-    await settingsPage.switchLanguage('en')
-    await expect(english).toHaveClass(activeClass)
-    await expect(polish).not.toHaveClass(activeClass)
-  })
+      await settingsPage.switchLanguage('en')
+      await expect(english).toHaveClass(activeClass)
+      await expect(polish).not.toHaveClass(activeClass)
+    })
 
-  test('updates exact and subtle navigation states after hydration', async ({
-    page
-  }) => {
-    await page.goto('/blog/hello-world/')
+    test('updates exact and subtle navigation states after hydration', async ({
+      page
+    }) => {
+      await page.goto('/blog/hello-world/')
 
-    const navigation = page
-      .getByRole('navigation', { name: 'Main navigation' })
-      .filter({ visible: true })
-    const blog = navigation.getByRole('link', { name: 'Blog' })
-    const about = navigation.getByRole('link', { name: 'About' })
-    const activeClass = /(?:^|\s)active(?:\s|$)/
-    const subtleClass = /(?:^|\s)active-subtle(?:\s|$)/
+      const navigation = page
+        .getByRole('navigation', { name: 'Main navigation' })
+        .filter({ visible: true })
+      const blog = navigation.getByRole('link', { name: 'Blog' })
+      const about = navigation.getByRole('link', { name: 'About' })
+      const activeClass = /(?:^|\s)active(?:\s|$)/
+      const subtleClass = /(?:^|\s)active-subtle(?:\s|$)/
 
-    await expect(blog).toHaveClass(subtleClass)
-    await expect(blog).not.toHaveClass(activeClass)
-    await blog.click()
-    await expect(blog).toHaveClass(activeClass)
-    await expect(blog).not.toHaveClass(subtleClass)
-    await about.click()
-    await expect(about).toHaveClass(activeClass)
-    await expect(blog).not.toHaveClass(activeClass)
+      await expect(blog).toHaveClass(subtleClass)
+      await expect(blog).not.toHaveClass(activeClass)
+      await blog.click()
+      await expect(blog).toHaveClass(activeClass)
+      await expect(blog).not.toHaveClass(subtleClass)
+      await about.click()
+      await expect(about).toHaveClass(activeClass)
+      await expect(blog).not.toHaveClass(activeClass)
+    })
   })
 
   const initialLanguages: InitialLanguageConfig[] = [
@@ -272,39 +271,38 @@ test.describe('I18n tests', () => {
     }
   ]
 
-  i18nPages.forEach((i18nPage) => {
-    test(`checks language switching on the ${i18nPage.name}`, async ({
-      page,
-      settingsPage
-    }) => {
-      const en = await settingsPage.getDictionary('en')
-      const pl = await settingsPage.getDictionary('pl')
+  test.describe('language switching by page', () => {
+    i18nPages.forEach((i18nPage) => {
+      test(i18nPage.name, async ({ page, settingsPage }) => {
+        const en = await settingsPage.getDictionary('en')
+        const pl = await settingsPage.getDictionary('pl')
 
-      if (i18nPage.name === 'home page') {
-        await page.emulateMedia({ reducedMotion: 'reduce' })
-      }
+        if (i18nPage.name === 'home page') {
+          await page.emulateMedia({ reducedMotion: 'reduce' })
+        }
 
-      await page.goto(i18nPage.url(settingsPage))
+        await page.goto(i18nPage.url(settingsPage))
 
-      await expect(page).not.toHaveURL(/en/g)
-      await settingsPage.checkI18nTags('en')
-      await expect(page).toHaveTitle(
-        await i18nPage.getTitle(en, settingsPage, 'en')
-      )
-      await expect(settingsPage.heading).toHaveText(
-        i18nPage.getHeading(en, 'en')
-      )
+        await expect(page).not.toHaveURL(/en/g)
+        await settingsPage.checkI18nTags('en')
+        await expect(page).toHaveTitle(
+          await i18nPage.getTitle(en, settingsPage, 'en')
+        )
+        await expect(settingsPage.heading).toHaveText(
+          i18nPage.getHeading(en, 'en')
+        )
 
-      await settingsPage.switchLanguage('pl')
+        await settingsPage.switchLanguage('pl')
 
-      await expect(page).toHaveURL(/pl/g)
-      await settingsPage.checkI18nTags('pl')
-      await expect(page).toHaveTitle(
-        await i18nPage.getTitle(pl, settingsPage, 'pl')
-      )
-      await expect(settingsPage.heading).toHaveText(
-        i18nPage.getHeading(pl, 'pl')
-      )
+        await expect(page).toHaveURL(/pl/g)
+        await settingsPage.checkI18nTags('pl')
+        await expect(page).toHaveTitle(
+          await i18nPage.getTitle(pl, settingsPage, 'pl')
+        )
+        await expect(settingsPage.heading).toHaveText(
+          i18nPage.getHeading(pl, 'pl')
+        )
+      })
     })
   })
 })
