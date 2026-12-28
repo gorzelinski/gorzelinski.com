@@ -47,12 +47,6 @@ If you're reading this file, there is a high chance you're a nerd like me. And e
 
 You can also check my portfolio. There are [case studies](https://gorzelinski.com/portfolio/gorzelinski/) from projects I worked on. It's a bit poor there, but I'll try to enrich it in the future.
 
-### Heading anchors and table of contents
-
-MDX compilation generates IDs for `##`, `###`, and `####` headings using the internal `slugify` helper. It also builds the blog's table of contents from the same heading text and IDs. Inline formatting, code, links, and static JSX children are supported. JavaScript expressions remain disabled by the MDX compiler's existing defaults. Heading slugs remain unchanged, including the existing behavior for duplicate headings.
-
-The browser only observes headings to highlight the active table-of-contents link; it does not build the heading hierarchy.
-
 ## 🤝 Contributions
 
 Let me know if something is broken or doesn't work as expected. New ideas for improvements are also welcome. You can open an [issue](https://github.com/gorzelinski/gorzelinski.com/issues) or [fork](https://github.com/gorzelinski/gorzelinski.com) the repo and create a [pull request](https://github.com/gorzelinski/gorzelinski.com/pulls). It's my personal pet project, and I usually work on it alone, but that shouldn't stop you from contributing.
