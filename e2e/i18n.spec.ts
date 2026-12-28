@@ -20,6 +20,75 @@ type I18nPageConfig = {
 }
 
 test.describe('I18n tests', () => {
+  test.describe('locale routing', () => {
+    test('redirects a first-time Polish visitor and preserves the query', async ({
+      request
+    }) => {
+      const response = await request.get('/blog/?query=world', {
+        headers: { 'accept-language': 'pl-PL,pl;q=0.9,en;q=0.8' },
+        maxRedirects: 0
+      })
+
+      expect(response.status()).toBe(307)
+      const location = new URL(response.headers().location, response.url())
+      expect(location.pathname).toBe('/pl/blog/')
+      expect(location.search).toBe('?query=world')
+      expect(response.headers()['set-cookie']).toMatch(
+        /locale=pl;.*samesite=strict/i
+      )
+    })
+
+    test('rewrites an unprefixed English route after a visit', async ({
+      request
+    }) => {
+      const response = await request.get('/blog/?query=world', {
+        headers: {
+          'accept-language': 'pl-PL,pl;q=0.9',
+          cookie: 'locale=pl'
+        },
+        maxRedirects: 0
+      })
+
+      expect(response.status()).toBe(200)
+      expect(response.headers().location).toBeUndefined()
+      expect(response.headers()['set-cookie']).toMatch(
+        /locale=en;.*samesite=strict/i
+      )
+      expect(await response.text()).toContain('world')
+    })
+
+    test('redirects the explicit default locale and keeps the query', async ({
+      request
+    }) => {
+      const response = await request.get('/en/blog/?query=world', {
+        maxRedirects: 0
+      })
+
+      expect(response.status()).toBe(307)
+      const location = new URL(response.headers().location, response.url())
+      expect(location.pathname).toBe('/blog/')
+      expect(location.search).toBe('?query=world')
+      expect(response.headers()['set-cookie']).toMatch(
+        /locale=en;.*samesite=strict/i
+      )
+    })
+
+    test('passes localized routes and static assets through', async ({
+      request
+    }) => {
+      const localized = await request.get('/pl/about/', { maxRedirects: 0 })
+      expect(localized.status()).toBe(200)
+      expect(localized.headers()['set-cookie']).toMatch(
+        /locale=pl;.*samesite=strict/i
+      )
+
+      const asset = await request.get('/images/logo.png', { maxRedirects: 0 })
+      expect(asset.status()).toBe(200)
+      expect(asset.headers()['content-type']).toContain('image/png')
+      expect(asset.headers()['set-cookie']).toBeUndefined()
+    })
+  })
+
   test.describe('server-rendered language switch', () => {
     test.use({ javaScriptEnabled: false })
 
