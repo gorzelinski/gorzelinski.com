@@ -11,6 +11,7 @@ import {
   getRelatedMDXes,
   searchMDXes
 } from '../mdx'
+import { rehypeHeadings } from '../rehype-headings'
 
 vi.mock('fs/promises', () => ({
   default: {
@@ -149,7 +150,9 @@ describe('mdx', () => {
             mdxOptions: expect.objectContaining({
               format: 'mdx',
               remarkPlugins: expect.any(Array),
-              rehypePlugins: expect.any(Array)
+              rehypePlugins: expect.arrayContaining([
+                [rehypeHeadings, expect.any(Array)]
+              ])
             })
           })
         })
@@ -157,6 +160,7 @@ describe('mdx', () => {
       expect(result.frontmatter.title).toBe('Test Post')
       expect(result.frontmatter.type).toBe('post')
       expect(result.content).toBeDefined()
+      expect(result.toc).toEqual([])
     })
 
     it('reads and compiles MDX file for portfolio project', async () => {

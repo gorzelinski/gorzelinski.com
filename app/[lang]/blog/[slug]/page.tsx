@@ -93,7 +93,11 @@ export async function generateMetadata(
 export default async function Blog(props: NestedPageProps) {
   const { lang, slug } = await props.params
   const { component, section, layout, page } = await getDictionary(lang)
-  const { content, frontmatter } = await getMDX<'post'>(LINKS.blog, slug, lang)
+  const { content, frontmatter, toc } = await getMDX<'post'>(
+    LINKS.blog,
+    slug,
+    lang
+  )
   const { prev, next } = await createMDXPagination(LINKS.blog, slug, lang)
   const relatedPosts = await getRelatedMDXes<'post'>(
     frontmatter,
@@ -127,7 +131,7 @@ export default async function Blog(props: NestedPageProps) {
       />
       <Article>
         <Progress selector="article" />
-        <Toc ariaLabel={component.toc.ariaLabel} />
+        <Toc nodes={toc} ariaLabel={component.toc.ariaLabel} />
         <PostHeader
           lang={lang}
           slug={slug}

@@ -5,15 +5,14 @@ import dictionary from '@/dictionaries/en.json'
 import { useHeadings, useScrollToHeading } from '@/hooks'
 import { useScroll } from '@/providers'
 import { Toc } from '../toc'
-import { createHeading } from './toc-element.test'
 
 const ariaLabel = dictionary.component.toc.ariaLabel
-const headings = [
-  createHeading('h2', 'heading-1', 'Heading 1'),
-  createHeading('h3', 'heading-2', 'Heading 2')
-]
 const tocTree = [
-  { heading: headings[0], children: [{ heading: headings[1], children: [] }] }
+  {
+    id: 'heading-1',
+    text: 'Heading 1',
+    children: [{ id: 'heading-2', text: 'Heading 2', children: [] }]
+  }
 ]
 
 vi.mock('@/hooks', () => ({
@@ -37,13 +36,12 @@ describe('Toc', () => {
 
   it("doesn't render without headings", () => {
     useHeadingsMock.mockReturnValue({
-      tocTree: [],
       activeID: 'heading-1'
     })
     useScrollMock.mockReturnValue({ direction: 'up', progress: 50 })
     useScrollToHeadingMock.mockReturnValue({ current: null })
 
-    render(<Toc ariaLabel={ariaLabel} />)
+    render(<Toc nodes={[]} ariaLabel={ariaLabel} />)
 
     const toc = screen.queryByRole('navigation')
 
@@ -52,13 +50,12 @@ describe('Toc', () => {
 
   it('renders correctly', async () => {
     useHeadingsMock.mockReturnValue({
-      tocTree,
       activeID: 'heading-1'
     })
     useScrollMock.mockReturnValue({ direction: 'up', progress: 50 })
     useScrollToHeadingMock.mockReturnValue({ current: null })
 
-    render(<Toc ariaLabel={ariaLabel} />)
+    render(<Toc nodes={tocTree} ariaLabel={ariaLabel} />)
 
     const toc = screen.getByRole('navigation')
     const h2 = screen.getByRole('link', { name: 'Heading 1' })
@@ -81,13 +78,12 @@ describe('Toc', () => {
 
   it('hides the toc when progress is less than 5', async () => {
     useHeadingsMock.mockReturnValue({
-      tocTree,
       activeID: 'heading-1'
     })
     useScrollMock.mockReturnValue({ direction: 'up', progress: 4 })
     useScrollToHeadingMock.mockReturnValue({ current: null })
 
-    render(<Toc ariaLabel={ariaLabel} />)
+    render(<Toc nodes={tocTree} ariaLabel={ariaLabel} />)
 
     const toc = screen.getByRole('navigation')
 
@@ -96,14 +92,14 @@ describe('Toc', () => {
 
   it('calls useScrollToHeading with activeID', () => {
     useHeadingsMock.mockReturnValue({
-      tocTree,
       activeID: 'heading-1'
     })
     useScrollMock.mockReturnValue({ direction: 'up', progress: 50 })
     useScrollToHeadingMock.mockReturnValue({ current: null })
 
-    render(<Toc ariaLabel={ariaLabel} />)
+    render(<Toc nodes={tocTree} ariaLabel={ariaLabel} />)
 
+    expect(useHeadingsMock).toHaveBeenCalledWith(tocTree)
     expect(useScrollToHeadingMock).toHaveBeenCalledWith('heading-1')
   })
 })

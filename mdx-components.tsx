@@ -44,7 +44,7 @@ import {
   Ul,
   verticalRhythm
 } from './design-system'
-import { getTextFromChildren, preToCodeProps, slugify } from './lib'
+import { preToCodeProps } from './lib'
 
 const components: MDXComponents = {
   a: ({ children, href }) => <LinkOrA href={href!}>{children}</LinkOrA>,
@@ -75,9 +75,9 @@ const components: MDXComponents = {
       {children}
     </H1>
   ),
-  h2: ({ children }) => (
+  h2: ({ children, id }) => (
     <H2
-      id={slugify(getTextFromChildren(children))}
+      id={id}
       css={{
         ...verticalRhythm.marginBottom.m,
         ...verticalRhythm.marginTop['2xmarginBottom']
@@ -86,9 +86,9 @@ const components: MDXComponents = {
       {children}
     </H2>
   ),
-  h3: ({ children }) => (
+  h3: ({ children, id }) => (
     <H3
-      id={slugify(getTextFromChildren(children))}
+      id={id}
       css={{
         ...verticalRhythm.marginBottom.m,
         ...verticalRhythm.marginTop['2xmarginBottom']
@@ -97,9 +97,9 @@ const components: MDXComponents = {
       {children}
     </H3>
   ),
-  h4: ({ children }) => (
+  h4: ({ children, id }) => (
     <H4
-      id={slugify(getTextFromChildren(children))}
+      id={id}
       css={{
         ...verticalRhythm.marginBottom.m,
         ...verticalRhythm.marginTop['2xmarginBottom']

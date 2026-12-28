@@ -1,6 +1,55 @@
 import { expect, test } from './fixtures'
 
 test.describe('Reading tests', () => {
+  test.describe('server-rendered table of contents', () => {
+    test.use({ javaScriptEnabled: false })
+
+    for (const [path, lang] of [
+      ['/blog/hello-world/', 'en'],
+      ['/pl/blog/hello-world/', 'pl']
+    ] as const) {
+      test(`matches heading anchors on ${path} without JavaScript`, async ({
+        page,
+        settingsPage
+      }) => {
+        const { component } = await settingsPage.getDictionary(lang)
+        await page.goto(path)
+
+        const toc = page.getByRole('navigation', {
+          name: component.toc.ariaLabel,
+          includeHidden: true
+        })
+        const headings = await page
+          .getByRole('article')
+          .getByRole('heading', { includeHidden: true })
+          .evaluateAll((headings) =>
+            headings
+              .filter(
+                (heading) =>
+                  /^H[234]$/.test(heading.tagName) && heading.hasAttribute('id')
+              )
+              .map((heading) => ({
+                href: `#${heading.id}`,
+                text: heading.textContent
+              }))
+          )
+        const links = toc.getByRole('link', { includeHidden: true })
+
+        expect(headings.length).toBeGreaterThan(0)
+        await expect(links).toHaveCount(headings.length)
+        expect(
+          await links.evaluateAll((links) =>
+            links.map((link) => ({
+              href: link.getAttribute('href'),
+              text: link.textContent
+            }))
+          )
+        ).toEqual(headings)
+        await expect(links.first()).toHaveClass(/active-subtle/)
+      })
+    }
+  })
+
   test('checks the search experience of the blog page', async ({
     page,
     settingsPage

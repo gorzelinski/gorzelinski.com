@@ -19,7 +19,7 @@ export const TocElement = ({
         href={`#${heading.id}`}
         className={cx(activeID === heading.id && 'active-subtle')}
       >
-        {heading.textContent}
+        {heading.text}
       </ButtonAnchor>
       {children}
     </li>

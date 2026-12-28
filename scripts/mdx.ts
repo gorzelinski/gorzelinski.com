@@ -2,7 +2,15 @@ import type { ReactElement } from 'react'
 import type { Pluggable } from 'unified'
 
 import type { LINKS } from '@/constants'
-import type { Locale, MDX, MDXTypes, Pages, Post, Project } from '@/types'
+import type {
+  Locale,
+  MDX,
+  MDXTypes,
+  Pages,
+  Post,
+  Project,
+  TocHeadingNode
+} from '@/types'
 
 import fs from 'fs/promises'
 import { unstable_cache } from 'next/cache'
@@ -22,6 +30,7 @@ import {
   isFrontmatterMatchingQuery,
   scoreSharedFrontmatter
 } from './frontmatter'
+import { rehypeHeadings } from './rehype-headings'
 
 class MDXNotFoundError extends Error {
   constructor(public filePath: string) {
@@ -55,6 +64,7 @@ async function readMDX<Type extends MDXTypes>(
     throw error
   }
 
+  const toc: TocHeadingNode[] = []
   const { frontmatter, content } = await compileMDX<
     Extract<MDX['frontmatter'], { type: Type }>
   >({
@@ -66,6 +76,7 @@ async function readMDX<Type extends MDXTypes>(
         format: 'mdx',
         remarkPlugins: [remarkGfm, remarkMath],
         rehypePlugins: [
+          [rehypeHeadings, toc],
           rehypeKatex as Pluggable,
           rehypeMdxCodeProps as Pluggable,
           rehypeUnwrapImages as Pluggable
@@ -77,7 +88,8 @@ async function readMDX<Type extends MDXTypes>(
 
   return {
     frontmatter,
-    content
+    content,
+    toc
   }
 }
 
